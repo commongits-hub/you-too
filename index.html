@@ -1195,9 +1195,13 @@ $('close').onclick=()=>panel.close();$('help').onclick=help;$('closet').onclick=
 window.addEventListener('hashchange',()=>{const invite=parse(location.hash.slice(1));if(invite){panel.close();restart(invite)}})
 window.addEventListener('keydown',e=>{
   if(panel.open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
-  if(phase==='pick'&&['KeyA','KeyB'].includes(e.code))choose(Number(e.code==='KeyB'))
-  else if(phase==='guess'&&/^[1-5]$/.test(e.key))reveal(Number(e.key))
-  else if(e.code==='Enter'&&!e.target.closest('button,summary,textarea')){
+  if(phase==='pick'&&['KeyA','KeyB'].includes(e.code)){
+    choose(Number(e.code==='KeyB'))
+    $(phase==='guess'?'skip':'next').focus({preventScroll:true})
+  }else if(phase==='guess'&&/^[1-5]$/.test(e.key)){
+    reveal(Number(e.key))
+    $('next').focus({preventScroll:true})
+  }else if(e.code==='Enter'&&!e.target.closest('button,summary,textarea')){
     e.preventDefault();if(phase==='reveal')next();else if(phase==='guess')reveal(0)
   }
 })
