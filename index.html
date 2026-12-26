@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#625fb7">
-<meta name="description" content="Five dilemmas on a rooftop at sunset. Pick a side, read a classmate’s clue and guess their choice. Compare answers with a friend.">
-<title>YOU TOO? · Rooftop Club</title>
+<meta name="description" content="Rooftop Club · Cast five votes on the first 100 virtual ROOF. Invite friends and bring your community’s budgets together. A pre-launch game with no real tokens.">
+<title>Rooftop Club · $ROOF Founding Vote</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 10'%3E%3Cpath fill='%23ff6985' stroke='%232c234b' d='M1 2H2V1H5V2H6V1H9V2H10V5L6 9H5L1 5Z'/%3E%3C/svg%3E">
 <script>
 if(location.protocol==='https:'&&/(?:^|[?#&])tgWebApp(?:Data|Version|Platform)=/.test(location.hash+location.search)){
@@ -316,10 +316,102 @@ button:disabled{cursor:default}
   [data-phase=reveal] .person{bottom:23%;--w:10cqh}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#club{color:#fff8e2;gap:clamp(5px,.8cqw,13px);text-align:left;text-shadow:0 .14em var(--ink)}
+#club>svg{height:clamp(37px,7.4cqh,84px);width:clamp(37px,7.4cqh,84px);filter:drop-shadow(0 3px 0 var(--ink))}
+#club span{
+  font:clamp(15px,min(2.25cqw,3.5cqh),40px)/1.16 Press;letter-spacing:-.07em;
+  paint-order:stroke fill;-webkit-text-stroke:.19em var(--ink)
+}
+#club small{display:block;font:700 clamp(11px,1.67cqh,20px)/1.2 Galmuri,sans-serif;letter-spacing:0;color:#ffe697;white-space:nowrap}
+#budget{
+  position:absolute;top:100%;left:50%;transform:translate(-50%,-24%);display:flex;align-items:center;
+  white-space:nowrap;border:2px solid var(--ink);border-radius:7px;background:#31274c;color:#fff1b8;
+  gap:.78em;box-shadow:0 3px var(--ink);padding:.36em .86em;
+  font-size:clamp(14px,min(2.1cqw,2.5cqh),28px);font-weight:700
+}
+#coins{display:flex;gap:2px}
+#coins i{display:flex}
+#coins svg{height:1.37em;width:1.27em;display:block}
+#coins .spent{opacity:.28;filter:grayscale(1)}
+[data-mode=roof][data-phase=pick] #card{padding-bottom:clamp(25px,4cqh,44px)}
+[data-mode=roof][data-phase=pick] #question{font-size:clamp(18px,min(2.55cqw,3.35cqh),38px);line-height:1.3}
+[data-mode=roof][data-phase=pick] .tag{display:none}
+.seal svg{width:74px;height:78px;margin:0 auto 10px}
+.lead{font-weight:bold}
+#contents .mini,.mini{width:100%;font-size:15px;height:40px}
+[data-mode=roof] #finish{max-width:486px}
+[data-mode=roof] #summary{font-size:clamp(21px,min(5.7vw,4.4vh),29px);margin:6px 0}
+#report{margin:14px 0 0}
+.leadFund{display:flex;align-items:center;justify-content:center;gap:9px;background:#362951;color:#ffe592;padding:7px 10px;font-weight:700;border-radius:5px}
+.leadFund svg{width:27px;height:29px;flex:none}
+.tally{padding:9px 0 0}
+.budgetGrid{display:grid;grid-template-columns:1fr 47px 47px;align-items:center;font-size:13px;text-align:right;line-height:1.3;color:#614669}
+.budgetGrid span{text-align:left}
+.category{padding:7px 0;grid-template-columns:min(31%,113px) 1fr 47px 47px;font-size:15px;font-weight:bold;border-bottom:1px dashed #c6b7aa;color:var(--ink)}
+.category>i{height:14px;background:#efe6d3;outline:2px solid var(--ink);border-radius:2px}
+.category i i{display:block;height:100%;background:var(--tint);box-shadow:inset 0 3px #ffffff70,inset 0 -3px #37275633}
+.c0{--tint:#5dd4f0}.c1{--tint:#ff8c83}.c2{--tint:#ffc249}.c3{--tint:#7ee0af}.c4{--tint:#bea6ff}
+.category b:last-child{color:#683894}
+.issue{margin:12px 0;padding:11px 0;border-top:2px dashed #cabfb6;text-align:left}
+.issue div{display:flex;justify-content:space-between;background:var(--a);padding:6px 9px;margin:5px auto}
+.issue div+div{background:var(--b)}
+#contents .issue p{font-size:14px;margin:9px 0}
+#roomButtons{display:flex;gap:8px;margin:10px auto 0}
+#roomButtons .mini{min-width:0}
+#cardImage{display:block;margin:auto;max-height:55dvh;max-width:100%;user-select:auto;-webkit-touch-callout:default}
+#contents a.cta{display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:bold;color:var(--ink)}
+#roomButtons .mini:disabled{opacity:.6}
+#incoming{width:100%;resize:vertical;border:2px solid var(--ink);color:var(--ink);padding:10px;min-height:105px;user-select:text;font-size:16px}
+#mergeError{color:#8a2538}
+[data-mode=roof] #finish .cta{margin:13px 0 4px;min-height:50px}
+[data-mode=roof] #again{margin:9px auto 0;padding:0;height:30px;border:0;background:none;box-shadow:none;text-decoration:underline;font-size:14px}
+@container(max-width:760px){
+  #club span{font-size:clamp(14px,4cqw,24px)}
+  #club small{font-size:clamp(10px,3.05cqw,16px)}
+  #club>svg{height:clamp(29px,10cqw,55px);width:clamp(29px,10cqw,55px)}
+  [data-mode=roof][data-phase=pick] #question{font-size:clamp(16px,min(4.95cqw,3cqh),26px)}
+}
+@container(max-width:365px){
+  #roomButtons .mini{font-size:13px}
+  .category{font-size:13px;grid-template-columns:31% 1fr 40px 40px}
+  .budgetGrid:not(.category){grid-template-columns:1fr 40px 40px}
+  #club span{font-size:12px}
+  #club>svg{width:26px;height:26px}
+  [data-mode=roof] nav{gap:4px}
+  [data-mode=roof] nav button{min-width:33px;height:35px}
+}
+@container(min-width:600px) and (max-width:760px) and (min-height:601px) and (max-height:690px){
+  [data-mode=roof][data-phase=pick] .person{bottom:34%}
+}
+@container(max-height:600px){
+  [data-mode=roof][data-phase=pick] #card{padding-bottom:18px}
+  [data-mode=roof][data-phase=pick] #question{font-size:clamp(13px,3.03cqh,18px)}
+  #budget{font-size:12px}
+}
+@container(max-height:530px) and (min-aspect-ratio:6/5){
+  #club small{display:none}
+  #club>svg{width:26px;height:26px}
+  #club span{font-size:14px}
+  [data-mode=roof][data-phase=pick] #question{font-size:clamp(12px,3.8cqh,16px)}
+  [data-mode=roof][data-phase=pick] #card{padding-bottom:13px}
+  #budget{font-size:11px}
+}
 </style>
 </head>
 <body>
 <svg style="display:none" aria-hidden="true">
+ <symbol id="roofToken" viewBox="0 0 32 34">
+  <g shape-rendering="crispEdges">
+   <path fill="#272044" d="M10 0h12v2h4v2h2v2h2v4h2v14h-2v4h-2v2h-3v2h-4v2H11v-2H7v-2H4v-2H2v-4H0V10h2V6h2V4h2V2h4z"/>
+   <path fill="#bd542d" d="M2 13h28v10h-2v4h-3v2h-4v2H11v-2H7v-2H4v-4H2z"/>
+   <path fill="#ffd14b" d="M10 2h12v2h4v2h2v4h2v10h-2v4h-3v2h-4v2H11v-2H7v-2H4v-4H2V10h2V6h2V4h4z"/>
+   <path fill="#fff5ae" d="M10 2h12v2H10zM6 4h4v2H6zM4 6h2v4H4zm-2 4h2v8H2zM23 23h3v2h-3z"/>
+   <path fill="#ed9037" d="M10 6h12v2h2v2h2v10h-2v2h-3v2H11v-2H8v-2H6V10h2V8h2z"/>
+   <path fill="#ffe375" d="M10 9h12v2h2v9h-3v3H11v-3H8v-9h2z"/>
+   <path fill="#362049" d="M6 14h3v-2h3v-2h2V8h4v2h2v2h3v2h3v3h-4v-2h-3v-2h-6v2h-3v2H6zm5 3h3v4h-3zm7 0h3v4h-3z"/>
+  </g>
+ </symbol>
  <symbol id="heart" viewBox="0 0 13 12">
   <path fill="#2a2346" d="M0 2H1V1H2V0H5V1H6V2H7V1H8V0H11V1H12V2H13V6H12V7H11V8H10V9H9V10H8V11H7V12H6V11H5V10H4V9H3V8H2V7H1V6H0Z"/>
   <path fill="currentColor" d="M1 2H2V1H5V2H6V3H7V2H8V1H11V2H12V6H11V7H10V8H9V9H8V10H7V11H6V10H5V9H4V8H3V7H2V6H1Z"/>
@@ -342,6 +434,7 @@ button:disabled{cursor:default}
 <main id="game" data-phase="pick">
  <header>
   <div id="logo" aria-label="You too?"><span>YOU</span><span>TOO?</span></div>
+  <button id="club" hidden><svg aria-hidden="true"><use href="#roofToken"/></svg><span>$ROOF<small id="clubLabel"></small></span></button>
   <nav>
    <button id="lang">KO</button>
    <button id="closet" aria-label="Change outfit"><svg><use href="#shirt"/></svg></button>
@@ -352,6 +445,7 @@ button:disabled{cursor:default}
  <section id="card" class="frame">
   <div id="counter"><span id="round"></span><div id="marks"></div></div>
   <h1 id="question"></h1>
+  <div id="budget" hidden><span id="remaining"></span><span id="coins" aria-hidden="true"></span></div>
  </section>
  <section id="interview" hidden>
   <div class="frame" id="cluePanel">
@@ -385,11 +479,15 @@ button:disabled{cursor:default}
   <p id="finishTag"></p>
   <h1 id="summary"></h1>
   <p id="subtitle"></p>
+  <section id="report" hidden></section>
   <div id="results"></div>
   <button id="share" class="cta"></button>
   <p id="privacy"></p>
   <div id="copyNotice" role="status"></div>
   <textarea id="copyText" hidden readonly></textarea>
+  <div id="roomButtons" hidden>
+   <button id="merge" class="mini"></button><button id="reviewBallot" class="mini"></button><button id="poster" class="mini"></button>
+  </div>
   <button id="again"></button>
  </section>
 </main>
@@ -890,6 +988,166 @@ function drawClues(deck,questions){
 }
 
 ;
+const founding = [
+  {
+    en: [
+      "Rooftop Club is born. Who gets the first 20 ROOF?",
+      "The game coder", "The coin artist",
+      "I saw them fixing the game at 3 a.m.",
+      "I’d wear that little pixel face on a T-shirt."
+    ],
+    ko: [
+      "옥상 클럽이 생겼어. 첫 20 ROOF는 누구 몫으로 할까?",
+      "게임 만든 친구", "코인 그린 친구",
+      "새벽 세 시에 게임 고치는 거 내가 봤어.",
+      "난 그 픽셀 얼굴 티셔츠에 찍어 입고 싶어."
+    ],
+    votes: 18
+  },
+  {
+    en: [
+      "It’s opening night. How should we use the next 20 ROOF?",
+      "Run a tournament", "Coach new players",
+      "I want the whole roof chanting one name.",
+      "My first game was rough. Nobody showed me how."
+    ],
+    ko: [
+      "드디어 문 여는 날이야. 다음 20 ROOF는 어디에 쓸까?",
+      "게임 대회 열기", "초보자 가르치기",
+      "온 옥상이 한 사람 이름을 외치면 좋겠어.",
+      "나도 첫판에 아무도 안 알려 줘서 고생했어."
+    ],
+    votes: 26
+  },
+  {
+    en: [
+      "Our voting bot just crashed. Save 20 ROOF for outages or build our own?",
+      "Keep a backup fund", "Build a private poll",
+      "I want a cushion for the next outage.",
+      "I vote differently when my friends can see."
+    ],
+    ko: [
+      "투표 봇이 또 멈췄어. 20 ROOF를 복구비로 남길까, 직접 하나 만들까?",
+      "복구비로 모아 두기", "익명 투표 봇 만들기",
+      "다음에 또 터지면 복구비는 누가 내?",
+      "친구들이 보고 있으면 난 딴 데 손들게 돼."
+    ],
+    votes: 19
+  },
+  {
+    en: [
+      "Our club turns one month old. What should we do with 20 ROOF to celebrate?",
+      "Draw member badges", "Host a voice party",
+      "I want to draw every founder a tiny face.",
+      "I want to hear the whole chat sing off-key."
+    ],
+    ko: [
+      "클럽이 생긴 지 벌써 한 달이야. 20 ROOF로 어떻게 기념할까?",
+      "멤버 배지 만들기", "음성 채팅 파티",
+      "첫 멤버들 얼굴을 도트로 하나씩 그려 주자.",
+      "난 다 같이 삑사리 내면서 노래하고 싶어."
+    ],
+    votes: 12
+  },
+  {
+    en: [
+      "Last 20 ROOF. One each for the next 20 members or a stash for emergencies?",
+      "1 per new member", "Emergency reserve",
+      "I’d hate to miss out by joining a day late.",
+      "I want a backup if the game server dies."
+    ],
+    ko: [
+      "마지막 20 ROOF야. 새로 올 20명에게 하나씩 줄까, 비상금으로 둘까?",
+      "신입에게 하나씩", "비상금으로 두기",
+      "나도 하루 차이로 못 받으면 서운할걸.",
+      "서버가 뻗으면 쓸 비상금은 있어야지."
+    ],
+    votes: 9
+  }
+]
+
+;
+// Round 01. Category order: builders, artists, events, newcomers, reserve.
+const roofPairs=Object.freeze([[0,1],[2,3],[4,0],[1,2],[3,4]].map(Object.freeze))
+const roofLimit=100
+
+// Question 1 occupies the low bit. A = 0, B = 1.
+function roofBits(picks){
+  if(!Array.isArray(picks)||picks.length!==5)throw Error('invalid')
+  let bits=0
+  for(let i=0;i<5;i++){
+    if(picks[i]!==0&&picks[i]!==1)throw Error('invalid')
+    bits|=picks[i]<<i
+  }
+  return bits
+}
+
+function roofAllocation(picks){
+  roofBits(picks)
+  const amounts=[0,0,0,0,0]
+  for(let i=0;i<5;i++)amounts[roofPairs[i][picks[i]]]+=20
+  return amounts
+}
+
+function roofMerge(...lists){
+  const seen=new Map(),result=[]
+  for(const list of lists){
+    if(!Array.isArray(list))throw Error('invalid')
+    for(const entry of list){
+      if(typeof entry?.id!=='string'||!/^[a-z0-9]{8}$/.test(entry.id))throw Error('invalid')
+      const {id,picks}=entry
+      const bits=roofBits(picks)
+      if(seen.has(id)){
+        if(seen.get(id)!==bits)throw Error('conflict')
+        continue
+      }
+      if(seen.size===roofLimit)throw Error('full')
+      seen.set(id,bits)
+      result.push({id,picks:[...picks]})
+    }
+  }
+  return result
+}
+
+function roofPack(entries){
+  const unique=roofMerge(entries)
+  return 'rf1-'+unique.map(({id,picks})=>id+roofBits(picks).toString(36)).join('')
+}
+
+function roofParse(code){
+  if(typeof code!=='string'||!code.startsWith('rf1-')||code.length>4+9*roofLimit||(code.length-4)%9)return null
+  const seen=new Set(),entries=[]
+  for(let i=4;i<code.length;i+=9){
+    const chunk=code.slice(i,i+9),id=chunk.slice(0,8)
+    if(!/^[a-z0-9]{8}[0-9a-v]$/.test(chunk)||seen.has(id))return null
+    seen.add(id)
+    const bits=parseInt(chunk[8],36)
+    entries.push({id,picks:roofPairs.map((_,index)=>(bits>>index)&1)})
+  }
+  return entries
+}
+
+function roofStats(entries){
+  const votes=roofMerge(entries),n=votes.length
+  const totals=[0,0,0,0,0],counts=[0,0,0,0,0]
+  if(!n)return {allocation:totals,counts}
+  for(const {picks} of votes){
+    const amounts=roofAllocation(picks)
+    for(let i=0;i<5;i++){
+      totals[i]+=amounts[i]
+      counts[i]+=picks[i]
+    }
+  }
+  // Each vote distributes 100, so the mean of each category is its percent.
+  // Compare integer remainders and break ties by category order.
+  const allocation=totals.map(total=>Math.floor(total/n))
+  const remaining=100-allocation.reduce((a,b)=>a+b,0)
+  const order=[0,1,2,3,4].sort((a,b)=>(totals[b]%n)-(totals[a]%n)||a-b)
+  for(let i=0;i<remaining;i++)allocation[order[i]]++
+  return {allocation,counts}
+}
+
+;
 // 32 × 44 pixel characters. Walk, blink and cheer use different drawn frames.
 const coats=[
   ['#ef7540','#ffbd42','#fff295'],['#276575','#399d99','#87e9c1'],
@@ -1010,6 +1268,226 @@ function sprite(canvas,style,pose=0){
 }
 
 ;
+// One fixed campaign. Votes travel with links, never with a project account.
+const roofKey='you-too:rf1:alias'
+let roofId='',roofRoom=[],roofMode=true,roofReturning=false,roofObserver=false
+function roofAlias(create){
+  if(roofId)return roofId
+  try{
+    const stored=localStorage.getItem(roofKey)
+    if(stored&&/^[0-9a-z]{8}$/.test(stored))return roofId=stored
+  }catch{}
+  if(!create)return ''
+  const bytes=crypto.getRandomValues(new Uint8Array(8))
+  roofId=Array.from(bytes,x=>(x%36).toString(36)).join('')
+  try{localStorage.setItem(roofKey,roofId)}catch{}
+  return roofId
+}
+function roofStart(invite){
+  roofMode=!!invite.entries
+  roofRoom=invite.entries||[]
+  const entry=roofRoom.find(v=>v.id===roofAlias(false))
+  roofReturning=!!entry
+  roofObserver=roofRoom.length===roofLimit&&!entry
+  if(entry)answers=entry.picks.slice()
+  if(roofObserver||entry)phase='finish'
+  return roofMode?roofRoom.filter(v=>v!==entry).at(-1)||null:invite.picks?invite:null
+}
+function roofSubmit(){
+  const id=roofAlias(true)
+  roofRoom=roofMerge(roofRoom,[{id,picks:answers}])
+}
+const roofNames=()=>lang(['Builders','Artists','Events','Newcomers','Reserve'],['개발','창작','행사','신규 멤버','비상금'])
+const roofCount=n=>lang(n===1?'1 ballot':n+' ballots',n+'표')
+const roofCoin='<svg aria-hidden="true"><use href="#roofToken"/></svg>'
+function roofHeader(){
+  app.dataset.mode=roofMode?'roof':'classic'
+  $('logo').hidden=roofMode
+  $('club').hidden=!roofMode
+  $('budget').hidden=!roofMode||phase!=='pick'
+  $('report').hidden=$('roomButtons').hidden=!roofMode
+  $('results').hidden=roofMode
+  if(!roofMode)return
+  document.title=lang('Rooftop Club · $ROOF Founding Vote','옥상클럽 · $ROOF 창립 투표')
+  put('clubLabel',roofRoom.length?roofCount(roofRoom.length)+' ▾':lang('Rooftop Club ▾','옥상클럽 ▾'))
+  $('club').setAttribute('aria-label',lang('Rooftop Club · View the founding vote','옥상클럽 창립 투표 안내'))
+  put('remaining',lang('Budget ','남은 예산 ')+(100-round*20)+' ROOF')
+  $('coins').innerHTML=Array.from({length:5},(_,i)=>'<i class="'+(i<round?'spent':'')+'">'+roofCoin+'</i>').join('')
+}
+function roofIntro(){
+  const box=show(lang('Rooftop Club · 01','옥상클럽 · 01'))
+  box.innerHTML='<div class="seal">'+roofCoin+'</div><p class="lead">'+
+    lang('Our club has a name and a game. Who should its very first coins support?','이제 우리에겐 클럽 이름과 게임이 있어. 첫 코인은 누구를 위해 쓸까?')+'</p>'+
+    '<p>'+lang('Set a budget of 100 virtual ROOF, 20 per choice. Guess a fictional member’s choice from their words. Your guesses never change your vote.',
+      '가상 예산 100 ROOF를 한 번에 20씩 배분해. 가상 멤버의 말을 듣고 선택을 맞혀 봐. 추리 점수와 내 투표는 따로 계산해.')+'</p>'+
+    '<p>'+lang('Send your link to the group. Each player adds one ballot and passes it on. Combine replies with Merge links. Only ballots in your link count here.',
+      '결과 링크를 단톡방에 보내 봐. 다음 사람이 답하면 한 표가 더해져. 답장이 여러 갈래로 오면 ‘링크 합치기’를 눌러. 이 링크에 모인 표만 집계해.')+'</p>'+
+    '<p>'+lang('This is a proposal. No token has been issued. No wallet, payment or airdrop. Ballots are unverified and visible to anyone with the link.',
+      '아직 발행한 토큰은 없어. 지갑 연결, 결제, 에어드롭도 없어. 인증 없이 참여하며 링크를 가진 사람은 각 표의 내용을 볼 수 있어.')+'</p>'+
+    '<p>'+lang('Use A or B to vote, 1 or 2 to guess, then Enter to continue.','키보드로는 A와 B로 투표하고 1과 2로 추리한 뒤 Enter를 눌러.')+'</p>'
+  if(roofRoom.length)box.append(roofTable())
+  const back=document.createElement('button')
+  back.className='cta';back.textContent=lang('Back to the club','클럽으로 돌아가기')
+  back.onclick=()=>panel.close();box.append(back)
+  const classic=document.createElement('button')
+  classic.className='mini';classic.textContent=lang('Classic dilemmas','원래 질문 게임')
+  classic.onclick=()=>switchGame('classic');box.append(classic)
+}
+function roofTable(){
+  const table=document.createElement('section')
+  table.className='tally'
+  const {allocation}=roofStats(roofRoom)
+  const personal=answers.length===5?roofAllocation(answers):null
+  const head='<span>'+roofCount(roofRoom.length)+lang(' in this link',' 기준')+'</span><strong>'+(personal?lang('You','나'):'')+'</strong><strong>'+lang('Club','모임')+'</strong>'
+  table.innerHTML='<div class="budgetGrid">'+head+'</div>'
+  roofNames().forEach((name,index)=>{
+    const row=document.createElement('div')
+    row.className='budgetGrid category c'+index
+    row.innerHTML='<span>'+name+'</span><i><i style="width:'+allocation[index]+'%"></i></i><b>'+(personal?personal[index]+'%':'')+'</b><b>'+allocation[index]+'%</b>'
+    table.append(row)
+  })
+  return table
+}
+function roofSummary(){
+  const {allocation}=roofStats(roofRoom)
+  const top=roofNames().filter((_,i)=>allocation[i]===Math.max(...allocation))
+  const comparison=friend&&!roofObserver?answers.filter((s,i)=>s===friend.picks[i]).length:null
+  put('finishTag',lang('ROOFTOP CLUB  •  FOUNDING VOTE 01','옥상클럽  •  첫 번째 창립 투표'))
+  put('summary',lang('The 100 ROOF plan','100 ROOF 배분안'))
+  const sub=[]
+  if(!roofObserver&&!roofReturning)sub.push(lang('Clues solved ','추리 ')+solved()+'/5')
+  if(comparison!==null)sub.push(lang('Same as friend ','친구와 일치 ')+comparison+'/5')
+  if(roofObserver)sub.push(lang('Link full · Results only','100표 마감 · 결과만 보기'))
+  if(roofReturning)sub.push(lang('Your ballot is included','이미 참여한 투표야'))
+  put('subtitle',sub.join(' · '))
+  const note=document.createElement('div')
+  note.className='leadFund'
+  note.innerHTML=roofCoin+'<span>'+(top.length===5?lang('All five funds are equal','다섯 곳에 똑같이 배분'):
+    lang('Top pick · ','최다 배분 · ')+top.join(' + '))+'</span>'
+  $('report').replaceChildren(note,roofTable())
+  put('share',roofRoom.length===roofLimit?lang('Share results','결과 공유하기'):lang('Invite the next voter','다음 멤버 초대하기'))
+  put('privacy',lang('Proposal only. Anyone with the link can read each ballot and its random ID.','가상 배분안이야. 링크를 가진 사람은 각 표의 답과 임의 번호를 볼 수 있어.'))
+  put('merge',lang('Merge links','링크 합치기'))
+  $('merge').disabled=roofRoom.length===roofLimit
+  put('reviewBallot',lang('Vote details','안건별 보기'))
+  put('poster',lang('Get card','결과 카드'))
+  put('again',lang('Play classic dilemmas','원래 질문 게임 하기'))
+  $('copyText').hidden=true;put('copyNotice','')
+  put('announce',$('summary').textContent+' '+$('subtitle').textContent+' '+note.textContent)
+  $('finish').scrollTop=0
+}
+function roofDetails(){
+  const box=show(lang('Five decisions','다섯 가지 결정'))
+  const {counts}=roofStats(roofRoom)
+  founding.forEach((topic,i)=>{
+    const [q,a,b,whyA,whyB]=lang(topic.en,topic.ko)
+    const item=document.createElement('div')
+    const line=(side,text,c)=>'<div><span>'+(answers[i]===side?'★ ':'')+text+'</span><b>'+roofCount(c)+'</b></div>'
+    item.innerHTML='<strong>'+(i+1)+'. '+q+'</strong>'+line(0,a,roofRoom.length-counts[i])+line(1,b,counts[i])
+    if(guesses.length){
+      const {person,side}=clues[i]
+      const quote=guesses[i]===side?lang('Solved','적중'):lang('Missed','실패')
+      item.innerHTML+='<p>'+quote+' · '+who(person)+' “'+(side?whyB:whyA)+'”</p>'
+    }
+    item.className='issue';box.append(item)
+  })
+  if(!roofObserver)box.insertAdjacentHTML('afterbegin','<p>★ '+lang('Your choice','내 선택')+'</p>')
+}
+function roofCombine(){
+  const box=show(lang('Merge links','링크 합치기'))
+  box.innerHTML='<p>'+lang('Paste one or more finished vote links from your chat. We count each random ID once. A link can hold 100 unverified ballots.',
+    '채팅에서 받은 결과 링크를 하나 이상 붙여 넣어. 같은 임의 번호는 한 번만 세고 최대 100표까지 합칠 수 있어. 본인 인증은 없어.')+
+    '</p><textarea id="incoming" maxlength="100000" spellcheck="false"></textarea><p id="mergeError" role="status"></p><button class="cta" id="combine"></button>'
+  $('incoming').setAttribute('aria-label',lang('Completed vote links','결과 링크'))
+  $('incoming').placeholder=site+'#rf1-…'
+  put('combine',lang('Combine ballots','투표 합치기'))
+  $('combine').onclick=()=>{
+    try{
+      const links=$('incoming').value.trim().split(/\s+/).filter(t=>t.startsWith(site+'#rf1-'))
+      if(!links.length||links.length>100)throw Error('invalid')
+      const additions=links.map(t=>{
+        const list=roofParse(t.slice(site.length+1))
+        if(!list?.length)throw Error('invalid')
+        return list
+      })
+      const merged=roofMerge(roofRoom,...additions)
+      const extra=merged.length-roofRoom.length
+      const id=roofAlias(false)
+      roofRoom=merged.filter(e=>e.id!==id).concat(merged.filter(e=>e.id===id))
+      friend=roofRoom.length>1?roofRoom.at(-2):null
+      panel.close();render()
+      put('copyNotice',extra?lang(extra+' added. Share the updated link to keep it.',extra+'표 추가. 새 링크를 공유해서 보관해.'):lang('Already included.','이미 포함된 표야.'))
+    }catch(error){
+      const failure=error.message==='conflict'?lang('One ID has different answers. Check the links.','같은 번호에 다른 답이 있어. 링크를 확인해 줘.'):
+        error.message==='full'?lang('Over 100 ballots. Merge fewer links.','100표가 넘어. 링크를 줄여 줘.'):lang('Paste complete Rooftop Club vote links.','옥상클럽 결과 링크를 끝까지 붙여 넣어 줘.')
+      put('mergeError',failure)
+    }
+  }
+}
+
+async function roofPoster(){
+  const box=show(lang('Club results','모임 결과 카드'))
+  const {allocation}=roofStats(roofRoom)
+  const labels=roofNames()
+  const card=document.createElement('canvas')
+  card.width=1080;card.height=1350
+  const c=card.getContext('2d')
+  const ink='#292348',paper='#fff9e7',gold='#ffdb6b'
+  const rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)}
+  const type=(s,x,y,size,color,align='left',face='Galmuri')=>{
+    c.fillStyle=color;c.font=(face==='Press'?'':'bold ')+size+'px '+face
+    c.textAlign=align;c.fillText(s,x,y)
+  }
+  rect(0,0,1080,1350,ink)
+  const sky=new Image()
+  sky.src=getComputedStyle(document.body,'::before').backgroundImage.slice(5,-2)
+  await Promise.all([sky.decode().catch(()=>{}),document.fonts.ready])
+  if(!panel.open||box.childElementCount)return
+  c.imageSmoothingEnabled=false
+  if(sky.naturalWidth)c.drawImage(sky,-535,0,2400,1350)
+  rect(56,61,968,176,ink)
+  c.save();c.translate(92,79);c.scale(4,4)
+  for(const path of $('roofToken').querySelectorAll('path')){
+    c.fillStyle=path.getAttribute('fill');c.fill(new Path2D(path.getAttribute('d')))
+  }
+  c.restore()
+  type('$ROOF',250,150,62,gold,'left','Press')
+  type(lang('Rooftop Club','옥상클럽'),250,205,39,paper)
+  type(lang('FOUNDING VOTE','창립 투표'),975,142,41,paper,'right')
+  type('01',975,207,43,gold,'right','Press')
+  rect(56,278,968,688,ink);rect(64,286,952,660,paper)
+  type(lang('100 ROOF budget','100 ROOF 배분안'),110,374,58,ink)
+  type(roofCount(roofRoom.length),967,371,36,'#774886','right')
+  rect(110,405,860,5,ink)
+  allocation.forEach((n,i)=>{
+    const y=472+i*88
+    type(labels[i],110,y,43,ink)
+    rect(388,y-36,420,40,ink);rect(393,y-31,410,30,'#ebe3ce')
+    rect(393,y-31,Math.round(n*4.1),30,['#5dd4f0','#ff8c83','#ffc249','#7ee0af','#bea6ff'][i])
+    type(n+'%',970,y,44,ink,'right')
+  })
+  type(lang('Community proposal · Virtual budget','커뮤니티 제안 · 가상 예산'),540,911,31,'#644b75','center')
+  const doll=document.createElement('canvas')
+  for(let i=0;i<6;i++){
+    sprite(doll,roster[i],i%2?4:0)
+    c.drawImage(doll,68+158*i,998,152,209)
+  }
+  rect(0,1240,1080,110,ink)
+  type('commongits-hub.github.io/you-too/',540,1311,39,paper,'center')
+  const preview=new Image()
+  preview.src=card.toDataURL('image/png')
+  preview.id='cardImage'
+  preview.alt=labels.map((l,i)=>l+' '+allocation[i]+'%').join(', ')
+  const link=document.createElement('a')
+  link.href=preview.src;link.download='Rooftop-Club-01.png'
+  link.className='cta';link.textContent=lang('Save PNG','PNG 저장하기')
+  const note=document.createElement('p')
+  note.textContent=lang('Group totals only. On mobile you can also press and hold the image.',
+    '모임 전체 비율만 담았어. 휴대폰에서는 그림을 길게 눌러도 돼.')
+  box.replaceChildren(preview,link,note)
+}
+
+;
 const $=id=>document.getElementById(id),app=$('game'),panel=$('panel')
 const site='https://commongits-hub.github.io/you-too/'
 const params=new URLSearchParams(location.search)
@@ -1034,12 +1512,19 @@ const put=(id,text)=>$(id).textContent=text
 const names=[['You','나'],['Jun','준'],['Hana','하나'],['Sol','솔'],['Min','민'],['Bo','보라']]
 const who=i=>lang(...names[i])
 const roomSize=questions.length
-const parse=code=>readInvite(code,roomSize)
-let friend=parse(location.hash.slice(1))||parse(params.get('tgWebAppStartParam'))||parse(tg?.initDataUnsafe?.start_param)
-let deck=friend?.deck??drawDeck(roomSize,true)
-let clues=drawClues(deck,questions)
+function parse(code){
+  if(code==='classic')return {classic:true}
+  const entries=roofParse(code)
+  if(entries)return {entries}
+  return readInvite(code,roomSize)
+}
+const initial=parse(location.hash.slice(1))||parse(params.get('tgWebAppStartParam'))||parse(tg?.initDataUnsafe?.start_param)||{entries:[]}
+let friend=roofStart(initial)
+const bank=()=>roofMode?founding:questions
+let deck=roofMode?[0,1,2,3,4]:friend?.deck??drawDeck(roomSize,true)
+let clues=drawClues(deck,bank())
 const solved=()=>guesses.filter((answer,i)=>answer===clues[i].side).length
-const active=()=>questions[deck[round]]
+const active=()=>bank()[deck[round]]
 const words=()=>ko?active().ko:active().en
 const mine='you-too:look:1'
 let outfit=roster[0].slice()
@@ -1128,13 +1613,14 @@ function setLanguage(){
 function render(){
   setLanguage()
   app.dataset.phase=phase
+  roofHeader()
   $('finish').hidden=phase!=='finish'
   if(phase==='finish')return summary()
   const [q,a,b,whyA,whyB]=words()
-  put('round',lang('ROUND ','질문 ')+(round+1)+'/5')
+  put('round',(roofMode?lang('VOTE ','투표 '):lang('ROUND ','질문 '))+(round+1)+'/5')
   $('marks').innerHTML=deck.map((_,i)=>'<i class="'+(round===i?'current':'')+'" data-side="'+(answers[i]??'')+'"></i>').join('')
   put('question',q);put('answerA',a);put('answerB',b)
-  if(ko&&deck[round]===0)put('question',q.replaceAll('. ','.\n'))
+  if(!roofMode&&ko&&deck[round]===0)put('question',q.replaceAll('. ','.\n'))
   const pick=phase==='pick',guess=phase==='guess',showing=phase==='reveal'
   $('choices').hidden=!pick
   $('interview').hidden=!guess
@@ -1149,7 +1635,8 @@ function render(){
   if(pick){
     put('helpLine',friend?lang('Pick your side first · Compare after the clue','네 답을 고르고 추리하면 친구의 답도 보여'):
       lang('Make your choice · Then read a classmate’s clue','네 선택은? 다음엔 친구의 말을 듣고 맞혀 봐.'))
-    put('announce',q+' A. '+a+' B. '+b)
+    if(roofMode)put('helpLine',lang('Founding vote · Allocate 20 virtual ROOF','창립 투표 · 가상 예산 20 ROOF 배분하기'))
+    put('announce',q+' A. '+a+' B. '+b+(roofMode?' '+$('helpLine').textContent:''))
   }else if(guess){
     const portrait=$('portrait').querySelector('canvas')
     sprite(portrait,roster[clue.person])
@@ -1176,9 +1663,10 @@ function render(){
     put('result',verdict)
     put('progress',lang('Clues ','추리 ')+solved()+'/'+(round+1))
     put('myAnswer',lang('You · ','나 · ')+(chosen?b:a))
+    if(roofMode)put('myAnswer',roofNames()[roofPairs[round][chosen]]+' +20 ROOF')
     if(friend){
       const their=friend.picks[round]
-      put('friendAnswer',lang('Friend · ','친구 · ')+(their?b:a))
+      put('friendAnswer',lang('Friend · ','친구 · ')+(roofMode?roofNames()[roofPairs[round][their]]:their?b:a))
     }
     put('next',round===4?lang('Results ›','결과 보기 ›'):lang('Next ›','다음 ›'))
     put('announce',[verdict,$('progress').textContent,$('speechA').innerText,$('speechB').innerText,$('myAnswer').textContent,$('friendAnswer').textContent].join(' '))
@@ -1214,10 +1702,14 @@ function reveal(side){
 }
 function next(){
   if(phase!=='reveal'||panel.open||$('next').disabled)return
-  if(round===4){transition('finish',['share','again']);tick('star')}
+  if(round===4){
+    if(roofMode)roofSubmit()
+    transition('finish',['share','again']);tick('star')
+  }
   else{round++;hop=-1;walkingUntil=performance.now()+615;transition('pick',['a','b'],300);tick()}
 }
 function summary(){
+  if(roofMode)return roofSummary()
   const similarities=[1,2,3,4,5].map(i=>answers.filter((a,r)=>a===vote(questions[deck[r]],i)).length)
   const person=similarities.indexOf(Math.max(...similarities))+1
   const other=friend?friend.picks:deck.map(n=>vote(questions[n],person))
@@ -1249,11 +1741,12 @@ function summary(){
   $('finish').scrollTop=0
 }
 async function share(){
-  if(phase!=='finish'||answers.length!==5)return
-  const url=site+'#'+invitation(deck,answers)
-  const text=lang('YOU TOO? I made five tough choices. Would you pick the same sides?',
+  if(phase!=='finish'||(!roofMode&&answers.length!==5))return
+  const url=site+'#'+(roofMode?roofPack(roofRoom):invitation(deck,answers))
+  const text=roofMode?lang('Rooftop Club · '+roofCount(roofRoom.length)+'. How would you split our first 100 virtual ROOF?',
+    '옥상클럽 창립 투표 · '+roofCount(roofRoom.length)+' 모였어. 첫 가상 예산 100 ROOF, 너라면 어디에 쓸래?'):lang('YOU TOO? I made five tough choices. Would you pick the same sides?',
     '너라면? 다섯 가지 선택 중에 우리 몇 개나 같을까?')
-  const data={title:'YOU TOO?',url,text}
+  const data={title:roofMode?'Rooftop Club · $ROOF':'YOU TOO?',url,text}
   if(tg?.platform&&tg.platform!=='unknown'&&tg.openTelegramLink){
     try{tg.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text));return}catch{}
   }
@@ -1266,18 +1759,26 @@ async function share(){
     put('copyNotice',lang('Copy the message below.','아래 문구를 복사하세요.'))
   }
 }
-function restart(invite=null){
-  friend=invite;round=0;answers=[];guesses=[];phase='pick';hop=-1
-  deck=friend?.deck??drawDeck(roomSize,false,deck)
-  if(!friend&&parse(location.hash.slice(1)))try{history.replaceState(null,'',location.href.split('#')[0])}catch{}
-  clues=drawClues(deck,questions)
-  put('friendAnswer','');tick();transition('pick',['a','b'],300)
+function restart(invite){
+  const previous=roofMode?[]:deck
+  round=0;answers=[];guesses=[];phase='pick';hop=-1
+  friend=roofStart(invite)
+  deck=roofMode?[0,1,2,3,4]:friend?.deck??drawDeck(roomSize,!previous.length,previous)
+  clues=drawClues(deck,bank())
+  put('friendAnswer','');tick()
+  transition(phase,phase==='pick'?['a','b']:['share','again'],300)
+}
+function switchGame(hash){
+  panel.close()
+  try{history.replaceState(null,'',location.href.split('#')[0]+'#'+hash)}catch{}
+  restart(parse(hash))
 }
 function show(title){
   put('title',title);$('contents').replaceChildren();panel.showModal();tick()
   panel.scrollTop=0;return $('contents')
 }
 function help(){
+  if(roofMode)return roofIntro()
   const box=show(lang('Rooftop Club','옥상 모임'))
   const lines=ko?[
     '다섯 가지 질문에 네 생각대로 답해. 네 선택에는 정답이 없어.',
@@ -1292,6 +1793,9 @@ function help(){
   ]
   box.innerHTML=lines.map(s=>'<p>'+s+'</p>').join('')+'<button class="cta">'+lang('Got it','알겠어')+'</button>'
   box.lastElementChild.onclick=()=>panel.close()
+  const toClub=document.createElement('button')
+  toClub.className='mini';toClub.textContent=lang('Go to the $ROOF vote','$ROOF 창립 투표로')
+  toClub.onclick=()=>switchGame('rf1-');box.append(toClub)
 }
 function closet(){
   const box=show(lang('Your look','내 모습'))
@@ -1316,7 +1820,8 @@ function closet(){
 $('a').onclick=()=>choose(0);$('b').onclick=()=>choose(1)
 $('guessA').onclick=()=>reveal(0);$('guessB').onclick=()=>reveal(1)
 $('next').onclick=next
-$('share').onclick=share;$('again').onclick=()=>restart()
+$('club').onclick=roofIntro;$('reviewBallot').onclick=roofDetails;$('merge').onclick=roofCombine;$('poster').onclick=roofPoster
+$('share').onclick=share;$('again').onclick=()=>switchGame('classic')
 $('lang').onclick=()=>{ko=!ko;tick();render();$('lang').blur()}
 $('sound').onclick=()=>{
   soundOn=!soundOn;$('sound').setAttribute('aria-pressed',soundOn)
@@ -1325,7 +1830,7 @@ $('sound').onclick=()=>{
   tick()
 }
 $('close').onclick=()=>panel.close();$('help').onclick=help;$('closet').onclick=closet
-window.addEventListener('hashchange',()=>{const invite=parse(location.hash.slice(1));if(invite){panel.close();restart(invite)}})
+window.addEventListener('hashchange',()=>{const invite=parse(location.hash.slice(1))||{entries:[]};panel.close();restart(invite)})
 window.addEventListener('keydown',e=>{
   if(panel.open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
   if(phase==='pick'&&['KeyA','KeyB'].includes(e.code)){
