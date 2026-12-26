@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#625fb7">
-<meta name="description" content="Five impossible choices on a rooftop at sunset. Guess who agrees, then send the same questions to a friend in YOU TOO?">
+<meta name="description" content="Five dilemmas on a rooftop at sunset. Pick a side, read a classmate’s clue and guess their choice. Compare answers with a friend.">
 <title>YOU TOO? · Rooftop Club</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 10'%3E%3Cpath fill='%23ff6985' stroke='%232c234b' d='M1 2H2V1H5V2H6V1H9V2H10V5L6 9H5L1 5Z'/%3E%3C/svg%3E">
 <script>
@@ -38,7 +38,7 @@ header{position:absolute;top:clamp(14px,3.2cqh,42px);left:4cqw;right:4cqw;displa
 #logo{font:clamp(19px,2.35vw,40px)/1.18 Press,monospace;color:var(--paper);letter-spacing:-.07em;transform:rotate(-4deg);paint-order:stroke fill;-webkit-text-stroke:.21em var(--ink);filter:drop-shadow(0 .13em 0 var(--ink))}
 #logo span+span{color:var(--butter);margin-left:.32em}
 nav{display:flex;gap:clamp(7px,1vw,17px)}
-nav button,#close,.step,#skip,#again,.mini{
+nav button,#close,.step,#again,.mini{
   background:var(--paper);border:3px solid var(--ink);border-radius:6px;
   box-shadow:inset 0 -4px #d6c4ba,0 3px var(--ink);
   height:clamp(43px,5.9cqh,64px);min-width:clamp(43px,5.9cqh,64px);
@@ -62,14 +62,9 @@ nav button,#close,.step,#skip,#again,.mini{
 #marks i[data-side="0"]{background:var(--a)}
 #marks i[data-side="1"]{background:var(--b)}
 #question{font-size:clamp(21px,min(2.45cqw,3.55cqh),42px);line-height:1.43;letter-spacing:-.025em;text-wrap:balance}
-#talk{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:min(94cqw,140cqh,1420px);display:flex;justify-content:space-between;pointer-events:none;z-index:3}
-.bubble{position:relative;width:40%;text-align:left;font-size:clamp(15px,2.1cqh,25px);padding:10px 17px 15px;line-height:1.32;box-shadow:0 3px var(--ink),inset 0 -3px #e2cdb7}
-.bubble b{display:block;margin-bottom:3px;color:#176080}
-#speechB b{color:#ae3749}
-.bubble::after{content:"";position:absolute;bottom:-10px;width:14px;height:14px;left:54%;background:var(--paper);border-bottom:3px solid var(--ink);border-right:3px solid var(--ink);transform:rotate(45deg);box-shadow:3px 3px var(--ink)}
-#speechB::after{left:40%}
 #lineup{position:absolute;width:min(96cqw,138cqh,1580px);left:50%;transform:translateX(-50%);height:100%;pointer-events:none}
 .person{
+  display:flex;font-weight:700;align-items:center;
   --w:min(10.6cqw,14.3cqh,165px);
   position:absolute;bottom:27%;width:var(--w);transform:translateX(-50%);flex-direction:column;
   transition:left .62s cubic-bezier(.35,.05,.19,1),bottom .62s ease;cursor:default;gap:0;pointer-events:none;color:var(--paper)
@@ -81,17 +76,14 @@ nav button,#close,.step,#skip,#again,.mini{
 .walking canvas{animation:walk .15s steps(2) infinite}
 @keyframes walk{50%{transform:translateY(-6%)}}
 .name,.tag{position:absolute;left:50%;transform:translateX(-50%);top:105%;background:#292348e8;white-space:nowrap;padding:2px .55em 3px;border-radius:3px;font-size:clamp(14px,2cqh,22px);line-height:1.12}
-.name small{font-size:.84em;display:block;color:var(--butter);font-weight:400}
 .me .name{background:var(--butter);color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
 .tag{top:auto;bottom:104%;font:bold clamp(14px,1.9cqh,24px)/1 Galmuri,sans-serif;min-width:1.65em;padding:.22em .4em;background:var(--butter);color:var(--ink);border:2px solid var(--ink);box-shadow:0 2px var(--ink)}
 .tag.arrow{background:transparent;box-shadow:none;border:0;color:var(--butter);text-shadow:0 3px var(--ink);font-size:clamp(19px,3cqh,34px);bottom:100%;animation:point 1s steps(4) infinite}
 @keyframes point{50%{translate:0 -5px}}
 [data-side="0"] .tag{background:var(--a)}
 [data-side="1"] .tag{background:var(--b)}
-[data-phase=guess] .person:not(.me){cursor:pointer;pointer-events:auto}
-[data-phase=guess] .person:not(.me):is(:hover,:focus-visible) canvas{filter:drop-shadow(3px 2px #fff) drop-shadow(-3px -2px #fff)}
 #bottom{position:absolute;bottom:3.6%;width:min(88cqw,105cqh,1100px);left:50%;transform:translateX(-50%);text-align:center}
-#choices,#outcome,#waiting{display:flex;justify-content:center;gap:clamp(12px,2cqw,32px);align-items:stretch}
+#choices,#outcome{display:flex;justify-content:center;gap:clamp(12px,2cqw,32px);align-items:stretch}
 .answer,.cta{
   flex:1;min-height:clamp(65px,10.5cqh,118px);border:4px solid var(--ink);border-radius:10px;
   background:var(--a);font-size:clamp(19px,min(2.15cqw,3.4cqh),38px);line-height:1.19;
@@ -101,12 +93,12 @@ nav button,#close,.step,#skip,#again,.mini{
 #b{background:var(--b)}
 .key{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:1.92em;height:1.92em;background:var(--paper);border:3px solid var(--ink);border-radius:5px;box-shadow:0 3px var(--ink);font:400 .78em/1 Press,monospace;padding:3px 0 0 1px}
 #helpLine{color:white;font-size:clamp(14px,2.1cqh,24px);font-weight:700;text-shadow:0 2px 1px #282144,1px 0 1px #282144,-1px -1px 1px #282144;margin-top:clamp(15px,2.8cqh,32px)}
-#waiting,#outcome{align-items:center;justify-content:space-between;text-align:left;font-size:clamp(20px,3.1cqh,31px);min-height:clamp(64px,9cqh,106px);color:#fff;text-shadow:0 3px var(--ink),2px 0 var(--ink),-2px 0 var(--ink),0 -2px var(--ink)}
+#outcome{align-items:center;justify-content:space-between;text-align:left;font-size:clamp(20px,3.1cqh,31px);min-height:clamp(64px,9cqh,106px);color:#fff;text-shadow:0 3px var(--ink),2px 0 var(--ink),-2px 0 var(--ink),0 -2px var(--ink)}
 #friendAnswer{display:block;font-size:.76em;color:var(--butter);font-weight:700}
-#skip,#next{flex:0 0 auto;color:var(--ink);padding-inline:1.15em}
+#next{flex:0 0 auto;color:var(--ink);padding-inline:1.15em}
 .cta{background:var(--butter);font-size:clamp(19px,2.8cqh,32px);min-height:clamp(54px,8cqh,94px)}
 @media(hover:hover){
-  button:not(.person):hover{filter:brightness(1.06);translate:0 -2px}
+  button:enabled:hover{filter:brightness(1.06)}
 }
 #panel,#finish{width:min(93vw,510px);max-height:calc(94dvh - var(--t) - var(--bt));padding:26px;overflow:auto;overscroll-behavior:contain;margin:auto;top:var(--t);bottom:var(--bt)}
 #panel::backdrop{background:#29204999}
@@ -118,7 +110,7 @@ h2{margin:0 22px 19px;font-size:24px}
 .picker{display:flex;justify-content:space-between;align-items:center;margin-top:9px}
 .picker b{width:6em;text-align:left}
 .step{min-width:37px;height:34px;font-size:19px}
-#game[data-phase=finish]>:is(#card,#lineup,#bottom,#talk){display:none}
+#game[data-phase=finish]>:is(#card,#lineup,#bottom,#resolution,#interview){display:none}
 #finish{position:absolute;inset:0;max-height:93cqh;height:max-content;z-index:6}
 #finishTag{font-weight:700;font-size:14px;color:#785781}
 #summary{font-size:clamp(22px,4vh,36px);margin:4px auto;line-height:1.15}
@@ -144,8 +136,6 @@ details p{text-align:left;margin:7px 0;font-size:14px}
   #question{font-size:clamp(16px,min(5.1cqw,3.1cqh),26px);line-height:1.41}
   #counter{gap:10px;padding:8px 12px}
   #round{font-size:11px}
-  #talk{width:95%;gap:7px;top:45%}
-  .bubble{font-size:clamp(12px,3.58cqw,17px);width:50%;padding:8px 8px 11px;line-height:1.27;border-width:2px}
   #lineup{width:99%}
   .person{--w:min(16.2cqw,12cqh);bottom:29%}
   .name,.tag{font-size:clamp(11px,3.5cqw,16px);padding:2px 4px}
@@ -153,8 +143,8 @@ details p{text-align:left;margin:7px 0;font-size:14px}
   .answer{min-width:0;padding:8px 6px 12px;font-size:clamp(15px,4.2cqw,21px);min-height:clamp(65px,11.8cqh,99px);flex-direction:column;gap:6px;border-width:3px}
   .key{font-size:13px;border-width:2px;box-shadow:0 2px var(--ink)}
   #helpLine{font-size:clamp(12px,3.55cqw,16px);margin-top:17px}
-  #outcome,#waiting{font-size:clamp(16px,4.6cqw,20px);gap:6px}
-  #next,#skip{padding-inline:.7em;font-size:16px;border-width:3px}
+  #outcome{font-size:clamp(16px,4.6cqw,20px);gap:6px}
+  #next{padding-inline:.7em;font-size:16px;border-width:3px}
   #finish,#panel{padding:18px}
 }
 @container (max-width:760px) and (min-height:690px){
@@ -172,10 +162,9 @@ details p{text-align:left;margin:7px 0;font-size:14px}
   #helpLine{font-size:12px;margin-top:12px}
   .answer{flex-direction:row;font-size:14px;min-height:51px}
   .key{font-size:11px}
-  .bubble{font-size:12px;line-height:1.14;padding:5px 6px 9px}
   #counter{padding:5px 10px}
-  #outcome,#waiting{min-height:48px;font-size:16px}
-  #skip,#next{min-height:38px}
+  #outcome{min-height:48px;font-size:16px}
+  #next{min-height:38px}
 }
 @container(max-height:530px) and (min-aspect-ratio:6/5){
   #logo span{display:inline}
@@ -184,10 +173,6 @@ details p{text-align:left;margin:7px 0;font-size:14px}
   header{left:2%;right:2%;top:5px}
   #card{top:12%;width:81%;padding:14px 14px 6px}
   #question{font-size:clamp(12px,3.8cqh,16px)}
-  #talk{top:42%;width:95%}
-  .bubble{width:47%;font-size:11px;padding:3px 6px 6px}
-  .bubble b{display:inline;margin-right:5px}
-  .bubble p{display:inline}
   #counter{padding:3px 8px}
   #bottom{width:84%;bottom:3.4%}
   .person{--w:11cqh;bottom:25%}
@@ -196,44 +181,139 @@ details p{text-align:left;margin:7px 0;font-size:14px}
   .tag.arrow{font-size:12px}
   .answer{padding:4px 8px 7px;min-height:36px;border-width:2px;font-size:14px}
   #helpLine{display:none}
-  #outcome,#waiting{font-size:14px;min-height:34px}
-  #next,#skip{font-size:13px;min-height:31px;height:31px}
+  #outcome{font-size:14px;min-height:34px}
+  #next{font-size:13px;min-height:31px;height:31px}
 }
-[data-phase=reveal] #card{width:min(84cqw,104cqh,1060px);padding:clamp(18px,3.1cqh,36px) 3cqw clamp(10px,1.9cqh,25px)}
-[data-phase=reveal] #question{font-size:clamp(17px,min(2cqw,2.75cqh),33px);line-height:1.32}
-[data-phase=reveal] #talk{top:41.5%}
 [data-phase=reveal] .person{bottom:25.8%}
 [data-phase=reveal] .person[data-side="1"] .name{color:var(--b)}
 [data-phase=reveal] .person[data-side="0"] .name{color:var(--a)}
 [data-phase=reveal] .me .name{color:var(--ink)!important}
 .person.match::after{content:'♥';color:#ff557a;text-shadow:2px 0 var(--ink),-2px 0 var(--ink),0 2px var(--ink),0 -2px var(--ink);position:absolute;bottom:98%;font-size:clamp(13px,2.8cqh,30px);line-height:1;animation:point .7s steps(4) infinite}
-.bubble{animation:appear .24s steps(5) .42s backwards}
-@keyframes appear{from{opacity:0;translate:0 8px}}
 @container(max-width:760px){
   #question{white-space:pre-line}
-  [data-phase=reveal] #card{width:93%;top:12%;padding:22px 13px 13px}
-  [data-phase=reveal] #question{font-size:clamp(14px,min(4.4cqw,2.4cqh),23px)}
-  [data-phase=reveal] #talk{top:44%}
   [data-phase=reveal] .person{bottom:27%}
   [data-phase=reveal] .name{font-size:clamp(10px,2.9cqw,15px);padding-inline:2px}
   .tight .name{font-size:clamp(10px,2.7cqw,14px);padding-inline:2px}
   #question{font-size:clamp(15px,min(4.95cqw,3cqh),26px)}
 }
 @container(max-height:660px){
-  [data-phase=reveal] #question{font-size:clamp(12px,2.5cqh,16px);white-space:normal;line-height:1.21}
-  [data-phase=reveal] #card{width:93%;top:13%;padding:16px 9px 10px}
-  [data-phase=reveal] .bubble{line-height:1.2;padding:5px 6px 8px;font-size:clamp(11px,2.2cqh,14px)}
-  [data-phase=reveal] #talk{top:43.5%}
   [data-phase=reveal] .name{font-size:10px}
 }
 @container(max-height:530px) and (min-aspect-ratio:6/5){
-  #card,[data-phase=reveal] #card{width:81%;top:14%;padding:12px 10px 8px}
-  #question,[data-phase=reveal] #question{font-size:clamp(12px,3.8cqh,16px);line-height:1.17;white-space:normal}
-  [data-phase=reveal] #talk{top:45%}
+  #card{width:81%;top:14%;padding:12px 10px 8px}
+  #question{font-size:clamp(12px,3.8cqh,16px);line-height:1.17;white-space:normal}
   [data-phase=reveal] .person{bottom:24%}
 }
 @container(max-width:760px) and (max-height:780px) and (max-aspect-ratio:6/5){
   [data-phase=pick] .person{bottom:32%}
+}
+/* Put the speaker, their words and the two possible answers in one view. */
+#game[data-phase=guess]{display:flex;flex-direction:column;align-items:center;justify-content:center}
+[data-phase=guess] #lineup{visibility:hidden}
+[data-phase=guess] #card{
+  flex:none;position:relative;left:auto;top:auto;transform:none;width:min(90cqw,92cqh,920px);
+  padding:clamp(17px,3cqh,34px) 4cqw clamp(10px,1.7cqh,20px);margin-top:5cqh;
+  background:#312849f5;color:var(--paper);box-shadow:0 4px var(--ink),inset 0 0 0 2px #544a76
+}
+[data-phase=guess] #question{font-size:clamp(14px,min(4.2cqw,2.25cqh),25px);line-height:1.3;white-space:normal}
+[data-phase=guess] #card::before,[data-phase=guess] #card::after{display:none}
+#interview{flex:none;width:min(90cqw,92cqh,920px);text-align:center;margin-top:clamp(17px,5.6cqh,68px)}
+#cluePanel{
+  display:flex;align-items:center;gap:clamp(14px,2.4cqw,40px);padding:clamp(16px,3.5cqh,48px) clamp(12px,3cqw,46px);
+  position:relative;text-align:left;animation:enter .27s steps(4) both;
+}
+#portrait{flex:none;background:#ffdd87;box-shadow:inset 0 5px #ffefd1;overflow:hidden;border:3px solid var(--ink);border-radius:6px;width:clamp(72px,min(17cqw,15cqh),182px);aspect-ratio:1}
+#portrait canvas{display:block;image-rendering:pixelated;width:112%;margin:-11% -6% 0}
+#speaker{display:block;font-size:clamp(16px,2.4cqh,26px);color:#79447d;margin-bottom:.2em}
+#quote{font-size:clamp(21px,min(5.8cqw,4.15cqh),46px);font-weight:700;line-height:1.34;letter-spacing:-.03em;text-wrap:balance}
+#prompt{font-size:clamp(19px,3.15cqh,36px);color:white;margin:4.6cqh 0 1.8cqh;text-shadow:0 3px var(--ink),2px 0 var(--ink),-2px 0 var(--ink),0 -2px var(--ink)}
+#guesses{display:flex;gap:16px}
+#guesses button{
+  flex:1;min-height:clamp(60px,9.5cqh,110px);padding:.45em .6em .6em;justify-content:flex-start;text-align:left;
+  font-size:clamp(17px,min(2.2cqw,2.95cqh),32px);line-height:1.2;letter-spacing:-.02em;
+  gap:.6em;text-wrap:balance
+}
+#guesses i{display:grid;place-items:center;font:400 .78em/1 Press;flex:none;width:2.15em;height:2.15em;border-radius:5px;background:var(--a);border:2px solid var(--ink);padding:.18em 0 0 .08em}
+#guessB i{background:var(--b)}
+@keyframes enter{from{opacity:0;translate:0 7px}}
+button:disabled{cursor:default}
+:is(#guessA,#guessB,#a,#b,#next):disabled{filter:brightness(.89)}
+#prompt:focus,#result:focus,#question:focus,#summary:focus{outline:0}
+.review{font-weight:700;padding:10px;background:#ffeebd;border-radius:4px}
+/* Both reasons take the place of the question once the votes are in. */
+[data-phase=reveal] #card{display:none}
+#resolution{
+  position:absolute;left:50%;transform:translateX(-50%);top:10%;bottom:45%;width:min(93cqw,147cqh,1600px);
+  display:flex;flex-direction:column;justify-content:center;gap:3.2cqh
+}
+#verdict{
+  align-self:center;display:flex;align-items:center;gap:1em;justify-content:center;white-space:nowrap;
+  border-radius:8px;background:var(--ink);color:white;padding:.43em .7em;
+  font-size:clamp(17px,min(3.8cqw,3.35cqh),36px);line-height:1.24
+}
+#progress{font-size:.78em;font-weight:bold;color:var(--butter)}
+#talk{display:flex;align-items:stretch;justify-content:center;gap:clamp(14px,2.7cqw,54px)}
+.bubble{
+  position:relative;flex:1;overflow:hidden;font-weight:700;text-align:left;
+  font-size:clamp(18px,min(2.25cqw,3.55cqh),40px);line-height:1.33;letter-spacing:-.02em;
+  animation:enter .21s steps(4) both
+}
+.bubble b{display:block;font-size:.76em;background:var(--a);padding:.4em 1em;border-bottom:2px solid var(--ink);white-space:pre-wrap}
+#speechB b{background:var(--b)}
+.bubble p{padding:.66em .75em .85em;text-wrap:balance}
+.bubble.clueSource{outline:3px solid var(--butter);outline-offset:1px}
+[data-phase=reveal] #bottom{bottom:5%}
+#outcome{font-size:clamp(18px,min(3cqw,3cqh),33px)}
+#friendAnswer{font-size:.9em}
+@container(max-width:760px) and (max-aspect-ratio:6/5){
+  [data-phase=guess] #card{padding-inline:12px;margin-top:3cqh;width:92%}
+  #interview{width:92%;margin-top:4cqh}
+  #cluePanel{padding:2.6cqh 3.6cqw 3.4cqh;gap:3cqw}
+  #portrait{width:19cqw;max-width:13cqh}
+  #quote{font-size:clamp(19px,min(5.75cqw,3.25cqh),32px)}
+  #speaker{font-size:clamp(14px,2.1cqh,21px)}
+  #prompt{font-size:clamp(18px,2.6cqh,25px);margin:3.5cqh 0 1.8cqh}
+  #guesses{flex-direction:column;gap:1.65cqh}
+  #guesses button{font-size:clamp(16px,4.55cqw,24px);min-height:7.8cqh;padding:.42em .8em .58em}
+  #resolution{top:max(9%,58px);bottom:43%;gap:2.1cqh;width:92%}
+  #talk{flex-direction:column;gap:1.8cqh}
+  .bubble{flex:auto;font-size:clamp(16px,min(4.95cqw,2.72cqh),26px);border-width:2px}
+  .bubble p{padding:.52em .72em .75em}
+  .bubble b{padding:.34em .85em;font-size:.81em}
+  #verdict{font-size:clamp(14px,4.12cqw,22px)}
+  #outcome{font-size:clamp(15px,4.4cqw,20px)}
+}
+@container(max-height:600px){
+  #interview{margin-top:3cqh}
+  #quote{font-size:clamp(16px,3.35cqh,21px);line-height:1.22}
+  #portrait{width:11cqh;border-width:2px}
+  #cluePanel{padding:1.7cqh 3cqw 2.2cqh}
+  #prompt{font-size:16px;margin:2.5cqh 0 1.4cqh}
+  [data-phase=guess] #question{font-size:13px;line-height:1.18}
+  [data-phase=guess] #card{padding:14px 10px 9px}
+  #guesses button{font-size:15px;min-height:39px;padding:4px 9px 6px}
+  #speaker{font-size:13px;margin-bottom:0}
+  #resolution{top:11%;bottom:41%;gap:1.8cqh}
+  #verdict{font-size:14px;padding:.3em .6em}
+  .bubble{font-size:clamp(14px,2.65cqh,16px);line-height:1.19}
+  .bubble p{padding:.38em .6em .6em}
+  .bubble b{padding:.2em .7em;font-size:.86em}
+  [data-phase=reveal] .person{bottom:25%;--w:min(16cqw,10cqh)}
+  [data-phase=reveal] #bottom{bottom:2.8%}
+  #outcome{font-size:14px;min-height:39px}
+}
+@container(max-height:530px) and (min-aspect-ratio:6/5){
+  [data-phase=guess] #card,#interview{width:min(92%,165cqh)}
+  [data-phase=guess] #card{margin-top:9cqh}
+  [data-phase=guess] #question{font-size:12px}
+  #cluePanel{gap:12px}
+  #portrait{width:15cqh}
+  #speaker{font-size:12px}
+  #prompt{font-size:14px;margin:2.5cqh 0 1.3cqh}
+  #resolution{top:13%;bottom:42%;width:96%}
+  .bubble{border-width:2px;font-size:clamp(13px,3.8cqh,16px)}
+  #verdict{font-size:13px}
+  [data-phase=reveal] .person{bottom:23%;--w:10cqh}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -273,9 +353,23 @@ details p{text-align:left;margin:7px 0;font-size:14px}
   <div id="counter"><span id="round"></span><div id="marks"></div></div>
   <h1 id="question"></h1>
  </section>
- <section id="talk" hidden>
-  <div class="bubble" id="speechA"><b></b><p></p></div>
-  <div class="bubble" id="speechB"><b></b><p></p></div>
+ <section id="interview" hidden>
+  <div class="frame" id="cluePanel">
+   <div id="portrait"><canvas width="32" height="44" aria-hidden="true"></canvas></div>
+   <div id="dialogue"><b id="speaker"></b><p id="quote"></p></div>
+  </div>
+  <h2 id="prompt"></h2>
+  <div id="guesses">
+   <button id="guessA" class="frame"><i>A</i><span></span></button>
+   <button id="guessB" class="frame"><i>B</i><span></span></button>
+  </div>
+ </section>
+ <section id="resolution" hidden>
+  <div id="verdict"><strong id="result"></strong><span id="progress"></span></div>
+  <div id="talk">
+   <div class="bubble" id="speechA"><b></b><p></p></div>
+   <div class="bubble" id="speechB"><b></b><p></p></div>
+  </div>
  </section>
  <div id="lineup"></div>
  <section id="bottom">
@@ -283,8 +377,7 @@ details p{text-align:left;margin:7px 0;font-size:14px}
    <button id="a" class="answer"><span class="key">A</span><span id="answerA"></span></button>
    <button id="b" class="answer"><span class="key">B</span><span id="answerB"></span></button>
   </div>
-  <div id="waiting" hidden><strong id="prompt"></strong><button id="skip"></button></div>
-  <div id="outcome" hidden><div><strong id="result"></strong><span id="friendAnswer" hidden></span></div><button id="next" class="cta"></button></div>
+  <div id="outcome" hidden><div><strong id="myAnswer"></strong><span id="friendAnswer" hidden></span></div><button id="next" class="cta"></button></div>
   <p id="helpLine"></p>
  </section>
  <span class="sr" id="announce" aria-live="polite"></span>
@@ -311,14 +404,14 @@ const questions = [
     en: [
       "You can erase your most painful memory. Everything it taught you goes too. Would you?",
       "Erase it", "Keep it",
-      "I’d like to sleep through the night for once.",
-      "Now I know when to walk away."
+      "I relive it every night. I just want to sleep.",
+      "What if I forget and trust them again?"
     ],
     ko: [
       "가장 아픈 기억을 지울 수 있어. 그때 배운 것도 다 사라져. 그래도 지울래?",
       "지울래", "간직할래",
-      "나도 한 번쯤은 밤새 푹 자고 싶어.",
-      "이젠 언제 돌아서야 하는지 알거든."
+      "눈만 감으면 그날이 보여. 이젠 좀 자고 싶어.",
+      "다 잊고 또 그 사람을 믿으면 어떡해?"
     ],
     votes: 13
   },
@@ -327,13 +420,13 @@ const questions = [
       "Your friend loves their new haircut. You hate it. They ask if you like it.",
       "Say I love it", "Say I don’t",
       "I’m not wiping that grin off their face.",
-      "I’d want to know before I paid for it again."
+      "I’d want a warning before my next haircut."
     ],
     ko: [
       "친구가 새로 자른 머리가 맘에 쏙 든대. 넌 영 별론데 어떠냐고 물어봐.",
       "좋다고 해", "별로라고 해",
       "저렇게 좋아하는데 내가 초 치긴 싫어.",
-      "나라면 또 돈 주고 자르기 전에 알고 싶어."
+      "나라면 다음에 또 자르기 전에 듣고 싶어."
     ],
     votes: 5
   },
@@ -342,13 +435,13 @@ const questions = [
       "You get one ten-minute phone call with yourself. Who picks up?",
       "Me at ten", "Me at eighty",
       "I need to tell that kid it wasn’t their fault.",
-      "I want to hear whose voice is in the background."
+      "I want to know who I grow old with."
     ],
     ko: [
       "과거나 미래의 나한테 딱 한 번, 10분 동안 전화할 수 있어. 누구한테 걸래?",
       "열 살의 나", "여든 살의 나",
-      "그 애한테 네 잘못이 아니었다고 꼭 말해 주고 싶어.",
-      "수화기 너머로 누구 목소리가 같이 들릴지 궁금해."
+      "어린 나한테 ‘네 탓 아냐’라고 말해 줄래.",
+      "난 누구랑 같이 늙어 갈지 궁금해."
     ],
     votes: 21
   },
@@ -356,13 +449,13 @@ const questions = [
     en: [
       "Your friend cheated to win a scholarship they need to stay in school. You came second.",
       "Report it", "Stay quiet",
-      "I worked two jobs to stay in school. I earned that money.",
+      "I worked two jobs. I earned that scholarship.",
       "I don’t think I could sit next to that empty desk."
     ],
     ko: [
       "친구가 부정행위로 장학금을 탔어. 그 돈 없인 학교를 못 다닌대. 넌 2등이야.",
       "학교에 알릴래", "말 안 할래",
-      "난 알바 두 개 뛰면서 학교 다녔어. 내가 받을 돈이야.",
+      "알바 두 개 뛰며 공부했어. 그 돈은 내 몫이야.",
       "난 그 빈자리 옆에 앉을 자신이 없어."
     ],
     votes: 10
@@ -371,13 +464,13 @@ const questions = [
     en: [
       "You could always tell when your partner was lying. Would you want that ability?",
       "Yes, every time", "No thanks",
-      "When they say they’re fine, I want to know.",
+      "I’d know when “I’m fine” means “Please stay.”",
       "I’d like my surprise parties to stay a surprise."
     ],
     ko: [
       "애인이 거짓말할 때마다 바로 알 수 있는 능력이 생긴다면 가질래?",
       "다 알고 싶어", "난 사양할래",
-      "괜찮다고 할 때 진짜 괜찮은지 알고 싶어.",
+      "‘괜찮아’가 ‘가지 마’란 뜻인지 알고 싶어.",
       "난 깜짝 파티 때 진짜로 놀라고 싶어."
     ],
     votes: 28
@@ -386,13 +479,13 @@ const questions = [
     en: [
       "No more rent, a house of your own. The catch is you have to sleep there every single night.",
       "Take the keys", "Keep renting",
-      "Half my paycheck goes straight to my landlord.",
-      "I like missing the last train on purpose sometimes."
+      "I’m tired of giving my landlord half my pay.",
+      "I like missing the last train on purpose."
     ],
     ko: [
       "월세 탈출에 공짜로 내 집까지 생겨. 대신 평생 매일 밤 그 집에서 자야 해.",
       "집 받을래", "계속 월세 살래",
-      "내 월급 절반이 집주인한테 직행하거든.",
+      "월급 절반이 월세로 나가는 건 이제 지긋지긋해.",
       "난 가끔 일부러 막차 놓치는 게 좋아."
     ],
     votes: 22
@@ -401,14 +494,14 @@ const questions = [
     en: [
       "You can relive one day exactly as it happened. Which day do you pick?",
       "My happiest day", "A day I barely remember",
-      "I want that rush one more time.",
-      "I’d love to hear everyone bickering over dinner again."
+      "I want to feel that happy again, even for a day.",
+      "I’d go back to a Tuesday I took for granted."
     ],
     ko: [
       "딱 하루를 그때 그대로 다시 살 수 있어. 어떤 날을 고를래?",
       "제일 행복했던 날", "기억도 가물가물한 날",
-      "난 그 벅찬 기분을 딱 한 번만 더 느끼고 싶어.",
-      "다 같이 저녁 먹으면서 티격태격하던 소리가 그리워."
+      "딱 하루라도 그때만큼 다시 행복해 보고 싶어.",
+      "별생각 없이 흘려보낸 화요일에 가 보고 싶어."
     ],
     votes: 24
   },
@@ -416,13 +509,13 @@ const questions = [
     en: [
       "You’re saving the last seat on the bus for a friend. A tired stranger asks to sit down.",
       "Save it for my friend", "Let them sit",
-      "I promised we’d sit together.",
+      "I promised my friend we’d sit together.",
       "I’m sitting down. How can I ask them to stand?"
     ],
     ko: [
       "버스에 딱 한 자리 남아서 친구 주려고 맡아 뒀어. 지친 승객이 앉아도 되냐고 물어봐.",
       "친구 자리 지켜", "앉으시라고 해",
-      "내가 같이 앉자고 약속했어.",
+      "내가 친구한테 같이 앉자고 약속했어.",
       "난 앉아 있으면서 어떻게 서 계시라고 해?"
     ],
     votes: 7
@@ -431,14 +524,14 @@ const questions = [
     en: [
       "The best book you’ll ever write can only come out under someone else’s name.",
       "Publish it anyway", "Keep it in a drawer",
-      "I want someone on a train to miss their stop reading it.",
-      "I couldn’t clap through their acceptance speech."
+      "I want someone to miss their stop reading my book.",
+      "I’d hate to hear them thank me for “helping.”"
     ],
     ko: [
       "평생 쓸 책 중에 최고의 작품이 나왔어. 근데 남의 이름으로만 출간할 수 있대.",
       "그래도 출간해", "서랍에 넣어 둬",
       "누가 내 책 읽다가 내릴 역을 놓쳤으면 좋겠어.",
-      "그 사람이 수상 소감 말할 때 난 박수 못 쳐."
+      "그 사람이 날 ‘도와준 분’이라고 하면 못 참아."
     ],
     votes: 9
   },
@@ -447,13 +540,13 @@ const questions = [
       "Your family will pay off your debts if they can read all your texts for a year. Deal?",
       "Deal", "I’ll pay my own debts",
       "I guess I’m making a lot of phone calls this year.",
-      "My friends never agreed to let my family read their texts."
+      "My friends didn’t send those texts to my mom."
     ],
     ko: [
       "가족이 1년 동안 네 메시지를 다 읽게 해 주면 빚을 전부 갚아 준대. 어때?",
       "좋아, 거래 성립", "내가 갚을래",
       "올해는 전화를 엄청 많이 하겠네.",
-      "내 친구들은 우리 가족한테 톡 보여 준다고 한 적 없잖아."
+      "내 친구들은 우리 엄마한테 톡 보낸 게 아니잖아."
     ],
     votes: 26
   },
@@ -461,13 +554,13 @@ const questions = [
     en: [
       "An envelope holds the exact date your relationship ends. You can’t change it. Open it?",
       "Check the date", "Leave it sealed",
-      "I’m not signing a lease if we have three weeks left.",
+      "I’d check before we sign a lease together.",
       "I’d spend every anniversary counting down."
     ],
     ko: [
       "봉투 안에 애인과 헤어질 날짜가 적혀 있어. 바꿀 순 없대. 열어 볼래?",
       "날짜 확인할래", "그대로 둘래",
-      "3주 뒤에 헤어질 거면 같이 살 집 계약 안 할래.",
+      "같이 살 집 계약하기 전엔 알아야지.",
       "난 기념일마다 남은 날만 세고 있을걸."
     ],
     votes: 14
@@ -476,13 +569,13 @@ const questions = [
     en: [
       "Dad’s last letter says “For your eyes only.” Mom begs you to read it to her.",
       "Read it to her", "Keep it private",
-      "She lost him too. I can share one letter.",
+      "I want Mom to hear his words one last time.",
       "It’s the last thing Dad will ever ask of me."
     ],
     ko: [
       "아빠가 마지막 편지에 ‘너만 읽어’라고 썼어. 엄마는 제발 읽어 달래.",
       "읽어 드려", "나만 읽어",
-      "엄마도 아빠를 잃었잖아. 편지 한 통쯤은 같이 볼래.",
+      "엄마한테도 아빠 말을 한 번 더 들려주고 싶어.",
       "아빠가 나한테 남긴 마지막 부탁이잖아."
     ],
     votes: 25
@@ -492,13 +585,13 @@ const questions = [
       "A machine can name the friend who likes you least. Do you press the button?",
       "Show me the name", "Unplug it",
       "I want to know who I can stop chasing.",
-      "I love all my friends. One of them still has to come last."
+      "I’d overthink every text they sent me."
     ],
     ko: [
       "친구들 중에 널 제일 덜 좋아하는 사람을 알려 주는 기계야. 버튼 누를래?",
       "이름 볼래", "코드 뽑을래",
       "누구한테 그만 매달려도 되는지 알고 싶어.",
-      "나도 친구들 다 좋아해. 그래도 꼴찌는 나오잖아."
+      "걔한테 톡 올 때마다 혼자 별생각 다 할걸."
     ],
     votes: 10
   },
@@ -506,13 +599,13 @@ const questions = [
     en: [
       "Your future self sends one line. “Don’t marry this person.” The wedding is tomorrow.",
       "Call it off", "Go ahead",
-      "Only one of us knows how this ends.",
+      "I trust my future self. I’ve been warned.",
       "I know how dramatic I get after a fight."
     ],
     ko: [
       "미래의 내가 딱 한 줄 보냈어. ‘이 사람이랑 결혼하지 마.’ 내일이 결혼식이야.",
       "결혼 취소할래", "그대로 결혼해",
-      "둘 중에 결말을 아는 건 미래의 나뿐이야.",
+      "미래의 내가 말릴 정도면 난 믿을래.",
       "난 내가 싸우고 나면 얼마나 유난 떠는지 알아."
     ],
     votes: 6
@@ -552,13 +645,13 @@ const questions = [
       "The café charged you $20 too much last week. Today they charge you $20 too little.",
       "Call it even", "Tell the cashier",
       "I finally got my refund.",
-      "I’m worried a different cashier might have to cover it."
+      "I’d hate to leave today’s cashier $20 short."
     ],
     ko: [
       "카페에서 지난주엔 20달러를 더 받더니 오늘은 딱 20달러를 덜 받았어.",
       "퉁칠래", "직원한테 말해",
       "나 드디어 환불받았네.",
-      "다른 직원이 그 돈 물어낼까 봐 걱정돼."
+      "오늘 일하는 직원한테 20달러 물리긴 싫어."
     ],
     votes: 18
   },
@@ -567,13 +660,13 @@ const questions = [
       "Your best friend is about to get engaged. You kissed their partner once before they met.",
       "Tell my friend", "Leave it in the past",
       "I’d hate for them to hear it from someone else.",
-      "I don’t want one kiss to become part of their story."
+      "I’d hate to make their engagement about me."
     ],
     ko: [
       "단짝이 곧 약혼해. 근데 둘이 만나기 전에 네가 그 상대랑 한 번 키스했어.",
       "친구한테 말해", "묻어 둘래",
       "친구가 딴 사람한테 그 얘길 듣는 건 싫어.",
-      "키스 한 번 한 걸 굳이 둘 사이에 끼워 넣긴 싫어."
+      "둘이 약혼하는데 내 얘길 꺼내긴 싫어."
     ],
     votes: 17
   },
@@ -581,13 +674,13 @@ const questions = [
     en: [
       "One extra hour every day while everyone else sleeps, or an extra Sunday each month for everyone?",
       "An hour to myself", "A Sunday together",
-      "I want an hour when no one can ask me for anything.",
-      "I want a long breakfast with people I love."
+      "I want an hour when nobody needs me.",
+      "I want a slow breakfast with people I love."
     ],
     ko: [
       "다들 자는 동안 너한테만 매일 한 시간 더 줄까, 모두에게 매달 일요일을 하루 더 줄까?",
       "나만의 한 시간", "다 같이 일요일",
-      "한 시간만이라도 아무도 날 찾을 수 없으면 좋겠어.",
+      "딱 한 시간만 아무도 날 안 찾았으면 해.",
       "좋아하는 사람들이랑 느긋하게 아침 먹고 싶어."
     ],
     votes: 10
@@ -596,14 +689,14 @@ const questions = [
     en: [
       "A flood is rising. You can save a famous painting or a stranger’s only family photo album.",
       "Save the painting", "Save the album",
-      "I’ve seen people cross oceans for that painting.",
-      "I keep picturing somebody’s mom laughing in those photos."
+      "I want my kids to see that painting in person.",
+      "I picture someone’s mom laughing in those photos."
     ],
     ko: [
       "물이 차올라. 유명한 그림 한 점이랑 누군가의 하나뿐인 가족 앨범 중 하나만 건질 수 있어.",
       "그림을 건져", "앨범을 건져",
-      "그 그림 보러 바다 건너오는 사람들도 봤어.",
-      "사진 속에서 웃고 있을 누군가의 엄마가 자꾸 떠올라."
+      "내 아이들도 그 그림을 직접 봤으면 좋겠어.",
+      "사진 속에서 웃고 있을 누군가의 엄마가 떠올라."
     ],
     votes: 26
   },
@@ -612,13 +705,13 @@ const questions = [
       "Your dream job is yours for ten years. After that, you can never work in that field again.",
       "Take the ten years", "Work my way up instead",
       "Ten years is longer than most of my dreams last.",
-      "What if year ten is when I finally get good?"
+      "What if I finally get good in year ten?"
     ],
     ko: [
       "꿈꾸던 일을 10년간 할 수 있어. 대신 그 뒤론 평생 그 분야에서 일할 수 없대.",
       "10년 할래", "내 힘으로 올라갈래",
       "내 꿈이 10년씩이나 간 적이 별로 없어.",
-      "10년째에 드디어 내가 잘하게 되면 어떡해?"
+      "10년 만에 겨우 감을 잡으면 어떡해?"
     ],
     votes: 11
   },
@@ -633,7 +726,7 @@ const questions = [
       "오랜 친구들이 아직도 널 어릴 적 별명으로 불러. 이젠 좀 유치한데 그만 부르라고 할래?",
       "그만 부르라고 해", "그냥 두지 뭐",
       "만날 때마다 열두 살로 돌아가고 싶진 않아.",
-      "아직도 날 그렇게 부르는 사람이 다섯이나 돼서 좋아."
+      "난 아직 다섯 명한텐 그 별명인 게 좋아."
     ],
     votes: 12
   },
@@ -641,13 +734,13 @@ const questions = [
     en: [
       "At a school reunion, you get one list of names. Which list do you ask for?",
       "Who had a crush on me", "Whose feelings I hurt",
-      "I have one name in mind and I’m dying to know.",
+      "I need to know if my crush liked me back.",
       "I might still have time to say sorry."
     ],
     ko: [
       "동창회에서 명단을 하나만 받아 볼 수 있어. 어느 쪽이 궁금해?",
       "날 짝사랑했던 애들", "내가 상처 준 애들",
-      "딱 한 명 생각나는데 진짜 너무 궁금해.",
+      "내가 좋아한 애도 날 좋아했는지 궁금해.",
       "아직 내가 사과할 기회가 있을지도 모르잖아."
     ],
     votes: 19
@@ -656,13 +749,13 @@ const questions = [
     en: [
       "Your partner lands their dream job abroad. You just opened your own little shop here.",
       "Move with them", "Try long distance",
-      "I can start over. I hate saying goodnight to a screen.",
-      "I waited seven years to turn that key."
+      "I hate saying goodnight to a screen.",
+      "I waited seven years to unlock my own shop."
     ],
     ko: [
       "애인이 해외에서 꿈꾸던 직장에 붙었어. 넌 여기서 막 가게를 열었고.",
       "같이 떠나", "장거리 연애 해 봐",
-      "다시 시작하면 돼. 화면 보고 잘 자라고 하긴 싫어.",
+      "난 화면에 대고 잘 자라고 하긴 싫어.",
       "내 가게 문 열려고 7년을 기다렸어."
     ],
     votes: 21
@@ -671,13 +764,13 @@ const questions = [
     en: [
       "You can start life over with better luck. You won’t meet a single person you know now.",
       "Start over", "Keep this life",
-      "I want to see what I could do with a head start.",
+      "I’d love to find out what good luck feels like.",
       "I’d miss the people who know how I take my coffee."
     ],
     ko: [
       "지금보다 운 좋은 인생을 처음부터 다시 살 수 있어. 대신 지금 아는 사람은 아무도 못 만나.",
       "다시 시작할래", "지금 이대로 살래",
-      "남들보다 앞서 출발하면 내가 어디까지 갈지 궁금해.",
+      "나도 운 좋게 사는 게 어떤 건지 궁금해.",
       "내 커피 취향까지 아는 사람들이 그리울 거야."
     ],
     votes: 26
@@ -701,14 +794,14 @@ const questions = [
     en: [
       "A friend sent you a joke coin years ago. It’s worth a house now. They want half.",
       "Split it", "Keep the gift",
-      "I want us both to laugh when we tell this story.",
-      "They never offered to split my losses."
+      "Half is plenty. I’d like to keep my friend, too.",
+      "Since when does a gift come with strings?"
     ],
     ko: [
       "친구가 장난으로 준 코인이 집 한 채 값이 됐어. 이제 와서 반을 달래.",
       "반 나눠 줄래", "선물은 내 거야",
-      "나중에 이 얘기 할 때 둘 다 웃었으면 좋겠어.",
-      "손해 봤을 땐 절반 내겠다는 말 없었잖아."
+      "반만 있어도 돼. 친구까지 잃긴 싫어.",
+      "언제부터 선물에 지분이 있었어?"
     ],
     votes: 5
   },
@@ -723,7 +816,7 @@ const questions = [
       "네가 세상에서 가난을 없앨 수 있어. 대신 모두가 가난을 만든 범인이 너라고 기억해.",
       "그래도 없앨래", "포기할래",
       "다들 배부르게 밥 먹으면서 내 욕을 하면 돼.",
-      "우리 가족도 평생 그 손가락질을 받게 되잖아."
+      "내 아이들까지 평생 그 욕을 먹게 되잖아."
     ],
     votes: 9
   },
@@ -732,7 +825,7 @@ const questions = [
       "Your best friend’s last voicemail is fading. A machine can finish it in their voice.",
       "Hear the ending", "Keep the silence",
       "I know it’s made up. I still want to hear goodbye.",
-      "One day I might forget which part was really theirs."
+      "I might forget where their real voice ended."
     ],
     ko: [
       "세상을 떠난 친구의 마지막 음성이 중간에 끊겼어. AI가 그 목소리로 끝을 만들어 준대.",
@@ -746,13 +839,13 @@ const questions = [
     en: [
       "You can see the exact price of every favor anyone has ever done for you. Would you look?",
       "Show me", "Leave it unknown",
-      "I think I owe my older sister more than I realize.",
+      "I’d like to pay my dad back while I still can.",
       "I don’t want to put a price on a hug."
     ],
     ko: [
       "지금껏 네가 받은 모든 호의에 가격표를 붙여 준다면, 얼마인지 볼래?",
       "알고 싶어", "안 볼래",
-      "생각보다 누나한테 진 빚이 클 것 같아.",
+      "더 늦기 전에 아빠한테 진 빚을 갚고 싶어.",
       "날 안아 준 것까지 돈으로 계산하고 싶진 않아."
     ],
     votes: 18
@@ -779,6 +872,21 @@ function readInvite(value,total){
 }
 function vote(question,person){
   return question.votes>>(person-1)&1
+}
+
+// A single repeated guess can never solve more than three clues in a round.
+function drawClues(deck,questions){
+  const sides=[0,1,0,1,Math.floor(Math.random()*2)]
+  const used=new Set()
+  return deck.map(id=>{
+    const [side]=sides.splice(Math.floor(Math.random()*sides.length),1)
+    const voters=[1,2,3,4,5].filter(i=>vote(questions[id],i)===side)
+    const fresh=voters.filter(i=>!used.has(i))
+    const choices=fresh.length?fresh:voters
+    const person=choices[Math.floor(Math.random()*choices.length)]
+    used.add(person)
+    return {side,person}
+  })
 }
 
 ;
@@ -924,12 +1032,13 @@ let ko=false,soundOn=true,phase='pick',round=0,answers=[],guesses=[],mix,ac
 const lang=(en,kr)=>ko?kr:en
 const put=(id,text)=>$(id).textContent=text
 const names=[['You','나'],['Jun','준'],['Hana','하나'],['Sol','솔'],['Min','민'],['Bo','보라']]
-const traits=[['',''],['Skeptic','현실파'],['Caring','공감파'],['Daring','모험파'],['Loyal','의리파'],['Dreamer','상상파']]
 const who=i=>lang(...names[i])
 const roomSize=questions.length
 const parse=code=>readInvite(code,roomSize)
 let friend=parse(location.hash.slice(1))||parse(params.get('tgWebAppStartParam'))||parse(tg?.initDataUnsafe?.start_param)
 let deck=friend?.deck??drawDeck(roomSize,true)
+let clues=drawClues(deck,questions)
+const solved=()=>guesses.filter((answer,i)=>answer===clues[i].side).length
 const active=()=>questions[deck[round]]
 const words=()=>ko?active().ko:active().en
 const mine='you-too:look:1'
@@ -957,13 +1066,12 @@ function tick(kind='tap'){
 }
 const people=[]
 for(let i=0;i<6;i++){
-  const btn=document.createElement('button')
-  btn.type='button'
+  const btn=document.createElement('div')
+  btn.setAttribute('role','img')
   btn.className='person'+(i===0?' me':'')
   btn.dataset.person=i
   btn.style.setProperty('--delay',(-i*.31)+'s')
   btn.innerHTML='<span class="tag"></span><canvas width="32" height="44" aria-hidden="true"></canvas><span class="name"></span>'
-  btn.onclick=()=>{if(i>0&&phase==='guess')reveal(i)}
   $('lineup').append(btn);people.push(btn)
 }
 const quiet=matchMedia('(prefers-reduced-motion: reduce)')
@@ -988,8 +1096,6 @@ function lineup(){
   if(voted)for(const i of order)groups[sides[i]].push(i)
   for(const [i,btn] of people.entries()){
     const side=sides[i],group=groups[side]
-    const guessing=phase==='guess'&&i>0
-    btn.disabled=!guessing
     const spread=voted?Math.min(14,45/group.length):0
     const x=voted?25+50*side+(group.indexOf(i)-(group.length-1)/2)*spread:10+order.indexOf(i)*16
     btn.style.left=x+'%'
@@ -998,15 +1104,12 @@ function lineup(){
     btn.classList.toggle('match',voted&&i===hop)
     const tag=btn.querySelector('.tag'),name=btn.querySelector('.name')
     name.textContent=who(i)
-    if(guessing){
-      const small=document.createElement('small');small.textContent=lang(...traits[i]);name.append(small)
-    }
-    tag.hidden=phase==='pick'&&i!==0||voted
-    tag.className='tag'+(phase==='pick'?' arrow':'')
-    tag.textContent=phase==='pick'?'▼':guessing?'?':side?'B':'A'
-    if(guessing||phase==='pick')delete btn.dataset.side
-    else btn.dataset.side=side
-    btn.setAttribute('aria-label',who(i)+(guessing?' · '+lang(...traits[i]):voted?' · '+words()[1+side]:''))
+    tag.hidden=phase!=='pick'||i!==0
+    tag.className='tag arrow'
+    tag.textContent='▼'
+    if(voted)btn.dataset.side=side
+    else delete btn.dataset.side
+    btn.setAttribute('aria-label',who(i)+(voted?' · '+words()[1+side]:''))
   }
   paintAll()
   return groups
@@ -1032,63 +1135,87 @@ function render(){
   $('marks').innerHTML=deck.map((_,i)=>'<i class="'+(round===i?'current':'')+'" data-side="'+(answers[i]??'')+'"></i>').join('')
   put('question',q);put('answerA',a);put('answerB',b)
   if(ko&&deck[round]===0)put('question',q.replaceAll('. ','.\n'))
-  const pick=phase==='pick',guess=phase==='guess'
-  $('choices').hidden=!pick;$('waiting').hidden=!guess
-  $('outcome').hidden=$('talk').hidden=phase!=='reveal'
-  $('friendAnswer').hidden=!friend
+  const pick=phase==='pick',guess=phase==='guess',showing=phase==='reveal'
+  $('choices').hidden=!pick
+  $('interview').hidden=!guess
+  $('resolution').hidden=$('outcome').hidden=!showing
+  $('friendAnswer').hidden=!friend||!showing
+  $('helpLine').hidden=showing
+  put('friendAnswer','')
   const groups=lineup()
   const chosen=answers[round]
+  const clue=clues[round],student=who(clue.person)
+  const say=clue.side?whyB:whyA
   if(pick){
-    put('helpLine',friend?lang('Choose to see your friend’s answer','선택하면 친구의 답이 공개돼요'):lang('Pick a side · No wrong answers','너라면 어느 쪽? 정답은 없어.'))
+    put('helpLine',friend?lang('Pick your side first · Compare after the clue','네 답을 고르고 추리하면 친구의 답도 보여'):
+      lang('Make your choice · Then read a classmate’s clue','네 선택은? 다음엔 친구의 말을 듣고 맞혀 봐.'))
     put('announce',q+' A. '+a+' B. '+b)
   }else if(guess){
-    put('prompt',lang('Who picked your side?','나랑 같은 답을 고른 친구는?'))
-    put('skip',lang('Reveal','바로 공개'))
-    put('helpLine',lang('You chose ','내 선택 · ')+(chosen?b:a)+lang(' · Tap a classmate',' · 친구를 한 명 눌러 봐'))
-    put('announce',$('prompt').textContent+' '+$('helpLine').textContent)
+    const portrait=$('portrait').querySelector('canvas')
+    sprite(portrait,roster[clue.person])
+    put('speaker',student)
+    put('quote','“'+say+'”')
+    put('prompt',lang('Which did '+student+' pick?',student+'의 선택은?'))
+    $('guessA').querySelector('span').textContent=a
+    $('guessB').querySelector('span').textContent=b
+    put('helpLine',lang('Your pick · ','내 선택 · ')+(chosen?b:a))
+    put('announce',student+' “'+say+'” '+$('prompt').textContent+' A. '+a+' B. '+b)
   }else{
-    const guessId=guesses[round],matched=guessId&&vote(active(),guessId)===chosen
-    const friendPick=friend?.picks[round]
-    const same=friendPick===chosen
     for(const side of [0,1]){
       const list=groups[side].filter(i=>i>0)
-      const speaker=list.includes(guessId)?guessId:list[round%list.length]
+      const speaker=clue.side===side?clue.person:list[round%list.length]
       const box=side?$('speechB'):$('speechA')
-      box.querySelector('b').textContent=side?'B · '+b:'A · '+a
-      box.querySelector('p').textContent=who(speaker)+' “'+(side?whyB:whyA)+'”'
+      box.querySelector('b').textContent=(side?'B':'A')+' · '+(side?b:a)+'  /  '+who(speaker)
+      box.querySelector('p').textContent='“'+(side?whyB:whyA)+'”'
+      box.classList.toggle('clueSource',side===clue.side)
     }
-    const verdict=friend? (same?lang('You both agree!','둘이 통했어!'):lang('Different sides!','서로 다른 선택!')):
-      guessId?(matched?lang(who(guessId)+' agrees!','예측 성공! '+who(guessId)+'도 같은 편'):lang(who(guessId)+' chose the other side!',who(guessId)+'의 선택은 반대쪽!')):
-      lang(groups[chosen].length===2?'1 classmate agrees':(groups[chosen].length-1)+' classmates agree', '같은 생각인 친구 '+(groups[chosen].length-1)+'명')
+    const matched=guesses[round]===clue.side
+    const letter=clue.side?'B':'A'
+    const verdict=(matched?lang('Got it! ','적중! '):lang('Missed! ','아깝다! '))+
+      lang(student+' chose '+letter,student+'의 선택은 '+letter)
     put('result',verdict)
-    if(friend)put('friendAnswer',lang('Friend · ','친구 · ')+(friendPick?b:a))
-    put('helpLine',lang('You chose ','내 선택 · ')+(chosen?'B · '+b:'A · '+a))
+    put('progress',lang('Clues ','추리 ')+solved()+'/'+(round+1))
+    put('myAnswer',lang('You · ','나 · ')+(chosen?b:a))
+    if(friend){
+      const their=friend.picks[round]
+      put('friendAnswer',lang('Friend · ','친구 · ')+(their?b:a))
+    }
     put('next',round===4?lang('Results ›','결과 보기 ›'):lang('Next ›','다음 ›'))
-    put('announce',verdict+' '+$('friendAnswer').textContent+' '+$('speechA').innerText+' '+$('speechB').innerText)
+    put('announce',[verdict,$('progress').textContent,$('speechA').innerText,$('speechB').innerText,$('myAnswer').textContent,$('friendAnswer').textContent].join(' '))
   }
 }
+// Keep the tap that closed one screen from answering the next one.
+let timer
+function transition(to,buttons,delay=400){
+  clearTimeout(timer)
+  phase=to
+  for(const key of ['a','b','guessA','guessB','next','share','again'])$(key).disabled=buttons.includes(key)
+  render()
+  const focus=$({guess:'prompt',reveal:'result',pick:'question',finish:'summary'}[to])
+  focus.tabIndex=-1
+  focus.focus({preventScroll:true})
+  timer=setTimeout(()=>{for(const key of buttons)$(key).disabled=false},delay)
+}
 function choose(side){
-  if(phase!=='pick'||panel.open)return
+  if(phase!=='pick'||panel.open||$('a').disabled)return
   answers[round]=side
   tick(side?'b':'a')
-  if(friend)return reveal(0)
-  phase='guess';render()
+  transition('guess',['guessA','guessB'])
 }
-function reveal(person){
-  if(phase!=='guess'&&!friend)return
-  guesses[round]=person
-  const match=friend?friend.picks[round]===answers[round]:person>0&&vote(active(),person)===answers[round]
-  hop=match?person:-1
-  phase='reveal';walkingUntil=performance.now()+625
-  render()
+function reveal(side){
+  if(phase!=='guess'||panel.open||$('guessA').disabled)return
+  guesses[round]=side
+  const clue=clues[round],match=clue.side===side
+  hop=match?clue.person:-1
+  walkingUntil=performance.now()+625
+  transition('reveal',['next'])
   tick(match?'star':'reveal')
   if(tryNative(()=>tg.isVersionAtLeast('6.1')))tryNative(()=>tg.HapticFeedback.impactOccurred('light'))
 }
 function next(){
-  if(phase!=='reveal')return
-  if(round===4){phase='finish';tick('star')}
-  else{phase='pick';round++;hop=-1;walkingUntil=performance.now()+615;tick()}
-  render()
+  if(phase!=='reveal'||panel.open||$('next').disabled)return
+  if(round===4){transition('finish',['share','again']);tick('star')}
+  else{round++;hop=-1;walkingUntil=performance.now()+615;transition('pick',['a','b'],300);tick()}
 }
 function summary(){
   const similarities=[1,2,3,4,5].map(i=>answers.filter((a,r)=>a===vote(questions[deck[r]],i)).length)
@@ -1096,18 +1223,22 @@ function summary(){
   const other=friend?friend.picks:deck.map(n=>vote(questions[n],person))
   const agree=answers.filter((a,i)=>a===other[i]).length
   const label=friend?lang('Friend','친구'):who(person)
-  const count=guesses.filter((i,r)=>i&&answers[r]===vote(questions[deck[r]],i)).length
   put('finishTag',friend?lang('FRIEND MATCH','친구와의 일치도'):lang('CLOSEST CLASSMATE','나와 가장 비슷한 친구'))
   put('summary',lang('You & '+label+' · '+agree+'/5','나와 '+label+' · '+agree+'/5'))
-  const tried=guesses.filter(Boolean).length
-  put('subtitle',friend||!tried?lang('Open a question to compare both answers.','각 질문을 눌러 둘의 선택을 비교해 봐.'):
-    lang('Correct guesses '+count+'/'+tried+' · Tap to compare','예측 성공 '+count+'/'+tried+' · 눌러서 비교하기'))
+  put('subtitle',lang('Clues solved '+solved()+'/5 · Tap to compare','친구의 말 맞히기 '+solved()+'/5 · 눌러서 비교하기'))
   $('results').replaceChildren()
   deck.forEach((n,i)=>{
-    const [q,a,b]=ko?questions[n].ko:questions[n].en
+    const lines=ko?questions[n].ko:questions[n].en
+    const [q,a,b]=lines
     const item=document.createElement('details')
     const short=q.length>(ko?16:27)?q.slice(0,ko?16:27).trim()+'…':q
     item.innerHTML='<summary><span>'+(i+1)+'. '+short+'</span>'+[answers[i],other[i]].map((side,k)=>'<b data-side="'+side+'" aria-label="'+(k?label:who(0))+' '+(side?'B':'A')+'">'+(side?'B':'A')+'</b>').join('')+'</summary><p>'+q+'</p><p>'+who(0)+' · '+(answers[i]?b:a)+'<br>'+label+' · '+(other[i]?b:a)+'</p>'
+    const note=document.createElement('p')
+    note.className='review'
+    const {person,side}=clues[i]
+    note.textContent=(guesses[i]===side?lang('Correct','적중'):lang('Missed','실패'))+' · '+
+      who(person)+' → '+(side?'B':'A')+' “'+lines[3+side]+'”'
+    item.append(note)
     $('results').append(item)
   })
   put('share',friend?lang('Send my answers back','내 답 보내기'):lang('Ask a friend','친구에게 물어보기'))
@@ -1139,7 +1270,8 @@ function restart(invite=null){
   friend=invite;round=0;answers=[];guesses=[];phase='pick';hop=-1
   deck=friend?.deck??drawDeck(roomSize,false,deck)
   if(!friend&&parse(location.hash.slice(1)))try{history.replaceState(null,'',location.href.split('#')[0])}catch{}
-  put('friendAnswer','');tick();render()
+  clues=drawClues(deck,questions)
+  put('friendAnswer','');tick();transition('pick',['a','b'],300)
 }
 function show(title){
   put('title',title);$('contents').replaceChildren();panel.showModal();tick()
@@ -1148,15 +1280,15 @@ function show(title){
 function help(){
   const box=show(lang('Rooftop Club','옥상 모임'))
   const lines=ko?[
-    '정답 없는 질문 다섯 개. A나 B 중 네 마음에 더 가까운 쪽을 골라.',
-    '준, 하나, 솔, 민, 보라는 가상의 친구야. 같은 쪽을 고른 친구를 예상해 봐. 둘로 갈라진 뒤에는 양쪽 이야기를 들어 봐.',
-    '마지막에 링크를 보내면 실제 친구도 같은 질문에 답할 수 있어. 친구가 답을 고를 때마다 네 선택이 공개돼.',
-    '옷 아이콘으로 내 모습을 바꿔 봐. 키보드로는 A와 B, 숫자 1~5, Enter를 쓸 수 있어.'
+    '다섯 가지 질문에 네 생각대로 답해. 네 선택에는 정답이 없어.',
+    '가상의 친구 한 명이 이유를 말해 줄 거야. 그 말을 보고 친구가 고른 쪽을 맞혀 봐. 두 사람이 왜 다르게 생각했는지도 들어 봐.',
+    '결과에서 링크를 보내면 실제 친구가 같은 질문을 받아. 친구가 추리를 마칠 때마다 네 답이 공개돼. 추리 기록은 공유되지 않아.',
+    '옷 아이콘으로 내 모습을 바꿔 봐. 키보드에서는 A와 B로 내 답을 고르고, 1과 2로 추리해. Enter는 다음 질문이야.'
   ]:[
-    'Five dilemmas. Pick A or B. There’s no right answer.',
-    'Jun, Hana, Sol, Min and Bo are fictional classmates. Guess who agrees with you, then hear both sides.',
-    'At the end, send the same five questions to a real friend. Your choice appears after they answer each one.',
-    'Use the shirt to change your look. Keyboard controls are A or B, 1–5 and Enter.'
+    'Five dilemmas. Pick your own side. There’s no wrong answer to that part.',
+    'One fictional classmate tells you why they chose their side. Guess their pick from the clue. Then hear both sides.',
+    'Share at the end to compare with a real friend. They see each choice after guessing the classmate’s pick. Your guesses stay private.',
+    'Use the shirt to change your look. Press A or B for your choice, 1 or 2 for your guess and Enter to continue.'
   ]
   box.innerHTML=lines.map(s=>'<p>'+s+'</p>').join('')+'<button class="cta">'+lang('Got it','알겠어')+'</button>'
   box.lastElementChild.onclick=()=>panel.close()
@@ -1182,7 +1314,8 @@ function closet(){
   box.append(done)
 }
 $('a').onclick=()=>choose(0);$('b').onclick=()=>choose(1)
-$('next').onclick=next;$('skip').onclick=()=>reveal(0)
+$('guessA').onclick=()=>reveal(0);$('guessB').onclick=()=>reveal(1)
+$('next').onclick=next
 $('share').onclick=share;$('again').onclick=()=>restart()
 $('lang').onclick=()=>{ko=!ko;tick();render();$('lang').blur()}
 $('sound').onclick=()=>{
@@ -1197,12 +1330,10 @@ window.addEventListener('keydown',e=>{
   if(panel.open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
   if(phase==='pick'&&['KeyA','KeyB'].includes(e.code)){
     choose(Number(e.code==='KeyB'))
-    $(phase==='guess'?'skip':'next').focus({preventScroll:true})
-  }else if(phase==='guess'&&/^[1-5]$/.test(e.key)){
-    reveal(Number(e.key))
-    $('next').focus({preventScroll:true})
+  }else if(phase==='guess'&&/^[12]$/.test(e.key)){
+    reveal(Number(e.key)-1)
   }else if(e.code==='Enter'&&!e.target.closest('button,summary,textarea')){
-    e.preventDefault();if(phase==='reveal')next();else if(phase==='guess')reveal(0)
+    e.preventDefault();next()
   }
 })
 render()
